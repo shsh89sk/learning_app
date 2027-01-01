@@ -1,0 +1,378 @@
+{
+  "voice": "Leda",
+  "model": "gemini-3.8-flash-tts",
+  "clips": {
+    "q1-question": {
+      "file": "audio/leda/q1-question.wav",
+      "hash": "879253b1d3278087",
+      "speechText": "שְׁאֵלָה 1. הַשְׁלִימוּ אֶת הַמִּסְפָּר: אֵיזֶה מִסְפָּר קוֹדֵם לַחֲמֵשׁ מֵאוֹת שְׁמוֹנִים וְאֶחָד?",
+      "voice": "Leda"
+    },
+    "q1-hint": {
+      "file": "audio/leda/q1-hint.wav",
+      "hash": "afdec7e6eefef06e",
+      "speechText": "הַמִּסְפָּר הַקּוֹדֵם נִמְצָא מִסְפָּר אֶחָד לִפְנֵי. חַשְּׁבוּ: חֲמֵשׁ מֵאוֹת שְׁמוֹנִים וְאֶחָד פָּחוֹת אֶחָד.",
+      "voice": "Leda"
+    },
+    "q1-success": {
+      "file": "audio/leda/q1-success.wav",
+      "hash": "a88e75c60d6bf954",
+      "speechText": "כָּל הַכָּבוֹד! חֲמֵשׁ מֵאוֹת שְׁמוֹנִים וְאֶחָד פָּחוֹת אֶחָד שָׁוֶה חֲמֵשׁ מֵאוֹת שְׁמוֹנִים.",
+      "voice": "Leda"
+    },
+    "q2-question": {
+      "file": "audio/leda/q2-question.wav",
+      "hash": "6964de11985b9bc7",
+      "speechText": "שְׁאֵלָה 2. אֵיזֶה מִסְפָּר הוּא הָעוֹקֵב לַחֲמֵשׁ מֵאוֹת שִׁשִּׁים וְתֵשַׁע?",
+      "voice": "Leda"
+    },
+    "q2-hint": {
+      "file": "audio/leda/q2-hint.wav",
+      "hash": "e5417d23fd9c5bdf",
+      "speechText": "הַמִּסְפָּר הָעוֹקֵב בָּא מִיָּד אַחֲרֵי. חַשְּׁבוּ: חֲמֵשׁ מֵאוֹת שִׁשִּׁים וְתֵשַׁע וְעוֹד אֶחָד.",
+      "voice": "Leda"
+    },
+    "q2-success": {
+      "file": "audio/leda/q2-success.wav",
+      "hash": "3ffd5b4eb012b886",
+      "speechText": "כָּל הַכָּבוֹד! חֲמֵשׁ מֵאוֹת שִׁשִּׁים וְתֵשַׁע וְעוֹד אֶחָד שָׁוֶה חֲמֵשׁ מֵאוֹת שִׁבְעִים.",
+      "voice": "Leda"
+    },
+    "q3-question": {
+      "file": "audio/leda/q3-question.wav",
+      "hash": "d3b22335110e3e0c",
+      "speechText": "שְׁאֵלָה 3. בְּאֵיזֶה מִן הַמִּסְפָּרִים הַבָּאִים סִפְרַת הָעֲשָׂרוֹת הִיא שֵׁשׁ?",
+      "voice": "Leda"
+    },
+    "q3-hint": {
+      "file": "audio/leda/q3-hint.wav",
+      "hash": "1d558eb04b6e57b9",
+      "speechText": "סִפְרַת הָעֲשָׂרוֹת הִיא הַסִּפְרָה הָאֶמְצָעִית בְּמִסְפָּר בֶּן שָׁלוֹשׁ סְפָרוֹת.",
+      "voice": "Leda"
+    },
+    "q3-success": {
+      "file": "audio/leda/q3-success.wav",
+      "hash": "2d769aa91215da80",
+      "speechText": "כָּל הַכָּבוֹד! בַּמִּסְפָּר חֲמֵשׁ מֵאוֹת שִׁשִּׁים וְשֶׁבַע, סִפְרַת הָעֲשָׂרוֹת הִיא שֵׁשׁ.",
+      "voice": "Leda"
+    },
+    "q4-question": {
+      "file": "audio/leda/q4-question.wav",
+      "hash": "4b5d6613a857ccf9",
+      "speechText": "שְׁאֵלָה 4. הִתְבּוֹנְנוּ בְּיָשָׁר הַמִּסְפָּרִים. אֵיזֶה מִסְפָּר מִן הַבָּאִים נִמְצָא מִשְּׂמֹאל לַחֲמֵשׁ מֵאוֹת שִׁשִּׁים, כְּלוֹמַר קָטָן מֵחֲמֵשׁ מֵאוֹת שִׁשִּׁים?",
+      "voice": "Leda"
+    },
+    "q4-hint": {
+      "file": "audio/leda/q4-hint.wav",
+      "hash": "d5041e104b3ff630",
+      "speechText": "עַל יָשָׁר הַמִּסְפָּרִים, מִסְפָּרִים קְטַנִּים יוֹתֵר נִמְצָאִים מִשְּׂמֹאל. חַפְּשׂוּ מִסְפָּר שֶׁקָּטָן מֵחֲמֵשׁ מֵאוֹת שִׁשִּׁים.",
+      "voice": "Leda"
+    },
+    "q4-success": {
+      "file": "audio/leda/q4-success.wav",
+      "hash": "27f16eee998126c4",
+      "speechText": "כָּל הַכָּבוֹד! חֲמֵשׁ מֵאוֹת חֲמִשִּׁים וּשְׁמוֹנֶה קָטָן מֵחֲמֵשׁ מֵאוֹת שִׁשִּׁים, וְלָכֵן הוּא מִשְּׂמֹאל.",
+      "voice": "Leda"
+    },
+    "q5-question": {
+      "file": "audio/leda/q5-question.wav",
+      "hash": "0459bafd926d8c71",
+      "speechText": "שְׁאֵלָה 5. בַּצַּד הַיְּמָנִי יֵשׁ מָאתַיִם וַחֲמִשָּׁה שֶׁקֶל, וּבַצַּד הַשְּׂמָאלִי יֵשׁ שְׁלוֹשׁ מֵאוֹת וְשָׁלוֹשׁ שֶׁקֶל. מָה הַסִּימָן הַמַּתְאִים בֵּין שְׁלוֹשׁ מֵאוֹת וְשָׁלוֹשׁ לְמָאתַיִם וַחֲמִשָּׁה?",
+      "voice": "Leda"
+    },
+    "q5-hint": {
+      "file": "audio/leda/q5-hint.wav",
+      "hash": "e9ef24302e11eb63",
+      "speechText": "הַשְׁווּ אֶת סִפְרַת הַמֵּאוֹת. שָׁלוֹשׁ מֵאוֹת גְּדוֹלוֹת מִשְּׁתֵּי מֵאוֹת.",
+      "voice": "Leda"
+    },
+    "q5-success": {
+      "file": "audio/leda/q5-success.wav",
+      "hash": "e6eb7dbb5f276b81",
+      "speechText": "כָּל הַכָּבוֹד! שְׁלוֹשׁ מֵאוֹת וְשָׁלוֹשׁ גָּדוֹל מִמָּאתַיִם וַחֲמִשָּׁה.",
+      "voice": "Leda"
+    },
+    "q6-question": {
+      "file": "audio/leda/q6-question.wav",
+      "hash": "db5187813eaf6765",
+      "speechText": "שְׁאֵלָה 6. הַשְׁלִימוּ אֶת הַסִּדְרָה בִּקְפִיצוֹת שָׁווֹת: שְׁבַע מֵאוֹת וְעֶשֶׂר, שְׁבַע מֵאוֹת וְעֶשְׂרִים, שְׁבַע מֵאוֹת וּשְׁלוֹשִׁים, וּמָה הַמִּסְפָּר הַבָּא?",
+      "voice": "Leda"
+    },
+    "q6-hint": {
+      "file": "audio/leda/q6-hint.wav",
+      "hash": "a84ff3302a60be79",
+      "speechText": "בִּדְקוּ כַּמָּה מוֹסִיפִים בְּכָל קְפִיצָה. הַהֶפְרֵשׁ בֵּין שְׁבַע מֵאוֹת וְעֶשֶׂר לִשְׁבַע מֵאוֹת וְעֶשְׂרִים הוּא עֶשֶׂר.",
+      "voice": "Leda"
+    },
+    "q6-success": {
+      "file": "audio/leda/q6-success.wav",
+      "hash": "3c334c39f31690e3",
+      "speechText": "כָּל הַכָּבוֹד! הַסִּדְרָה קוֹפֶצֶת בְּעֶשֶׂר. שְׁבַע מֵאוֹת וּשְׁלוֹשִׁים וְעוֹד עֶשֶׂר שָׁוֶה שְׁבַע מֵאוֹת וְאַרְבָּעִים.",
+      "voice": "Leda"
+    },
+    "q7-question": {
+      "file": "audio/leda/q7-question.wav",
+      "hash": "43d9c8bae3209cc8",
+      "speechText": "שְׁאֵלָה 7. אֵיזֶה מִסְפָּר מַתְאִים לְהַשְׁלִים אֶת הַפָּסוּק: גָּדוֹל מִמָּאתַיִם עֶשְׂרִים וְשֶׁבַע וְקָטָן מִמָּאתַיִם שְׁלוֹשִׁים וְאַרְבַּע?",
+      "voice": "Leda"
+    },
+    "q7-hint": {
+      "file": "audio/leda/q7-hint.wav",
+      "hash": "abfe162b138cba45",
+      "speechText": "חַפְּשׂוּ מִסְפָּר שֶׁהוּא גָּדוֹל מִמָּאתַיִם עֶשְׂרִים וְשֶׁבַע וְגַם קָטָן מִמָּאתַיִם שְׁלוֹשִׁים וְאַרְבַּע.",
+      "voice": "Leda"
+    },
+    "q7-success": {
+      "file": "audio/leda/q7-success.wav",
+      "hash": "45e9b188027801d3",
+      "speechText": "כָּל הַכָּבוֹד! מָאתַיִם וּשְׁלוֹשִׁים גָּדוֹל מִמָּאתַיִם עֶשְׂרִים וְשֶׁבַע וְקָטָן מִמָּאתַיִם שְׁלוֹשִׁים וְאַרְבַּע.",
+      "voice": "Leda"
+    },
+    "q8-question": {
+      "file": "audio/leda/q8-question.wav",
+      "hash": "df6134cec3e30aec",
+      "speechText": "שְׁאֵלָה 8. הִתְבּוֹנְנוּ בַּכַּרְטִיסִים: אַרְבַּע מֵאוֹת וְאַרְבַּע יְחִידוֹת. מָה הַמִּסְפָּר הַמַּתְאִים?",
+      "voice": "Leda"
+    },
+    "q8-hint": {
+      "file": "audio/leda/q8-hint.wav",
+      "hash": "24167c51082d28b4",
+      "speechText": "אֵין כָּאן עֲשָׂרוֹת. כְּדֵי לִכְתֹּב אֶת הַמִּסְפָּר צָרִיךְ לָשִׂים אֶפֶס בִּמְקוֹם הָעֲשָׂרוֹת.",
+      "voice": "Leda"
+    },
+    "q8-success": {
+      "file": "audio/leda/q8-success.wav",
+      "hash": "86cffab18b0d11d0",
+      "speechText": "כָּל הַכָּבוֹד! אַרְבַּע מֵאוֹת, אֶפֶס עֲשָׂרוֹת וְאַרְבַּע יְחִידוֹת הֵן אַרְבַּע מֵאוֹת וְאַרְבַּע.",
+      "voice": "Leda"
+    },
+    "q9-question": {
+      "file": "audio/leda/q9-question.wav",
+      "hash": "d08c3a71e6b388be",
+      "speechText": "שְׁאֵלָה 9. פִּתְרוּ אֶת הַתַּרְגִּיל: שֵׁשׁ מֵאוֹת חֲמִשִּׁים וְאַרְבַּע וְעוֹד שְׁלוֹשִׁים שָׁוֶה כַּמָּה?",
+      "voice": "Leda"
+    },
+    "q9-hint": {
+      "file": "audio/leda/q9-hint.wav",
+      "hash": "51e2200930d0862b",
+      "speechText": "מוֹסִיפִים שָׁלוֹשׁ עֲשָׂרוֹת. שַׁנּוּ רַק אֶת סִפְרַת הָעֲשָׂרוֹת.",
+      "voice": "Leda"
+    },
+    "q9-success": {
+      "file": "audio/leda/q9-success.wav",
+      "hash": "5c3a6dc1a02e34ac",
+      "speechText": "כָּל הַכָּבוֹד! חָמֵשׁ עֲשָׂרוֹת וְעוֹד שָׁלוֹשׁ עֲשָׂרוֹת הֵן שְׁמוֹנֶה עֲשָׂרוֹת. הַתּוֹצָאָה שֵׁשׁ מֵאוֹת שְׁמוֹנִים וְאַרְבַּע.",
+      "voice": "Leda"
+    },
+    "q10-question": {
+      "file": "audio/leda/q10-question.wav",
+      "hash": "618ee80328998894",
+      "speechText": "שְׁאֵלָה 10. פִּתְרוּ אֶת הַתַּרְגִּיל: שֵׁשׁ מֵאוֹת חֲמִשִּׁים וְאַרְבַּע פָּחוֹת שְׁלוֹשׁ מֵאוֹת שָׁוֶה כַּמָּה?",
+      "voice": "Leda"
+    },
+    "q10-hint": {
+      "file": "audio/leda/q10-hint.wav",
+      "hash": "fb883163672b9bbe",
+      "speechText": "מְחַסְּרִים שָׁלוֹשׁ מֵאוֹת. שַׁנּוּ רַק אֶת סִפְרַת הַמֵּאוֹת.",
+      "voice": "Leda"
+    },
+    "q10-success": {
+      "file": "audio/leda/q10-success.wav",
+      "hash": "73e9977de81b20d8",
+      "speechText": "כָּל הַכָּבוֹד! שֵׁשׁ מֵאוֹת פָּחוֹת שָׁלוֹשׁ מֵאוֹת הֵן שָׁלוֹשׁ מֵאוֹת. הַתּוֹצָאָה שְׁלוֹשׁ מֵאוֹת חֲמִשִּׁים וְאַרְבַּע.",
+      "voice": "Leda"
+    },
+    "q11-question": {
+      "file": "audio/leda/q11-question.wav",
+      "hash": "bbea417bfad776ca",
+      "speechText": "שְׁאֵלָה 11. מָה עֵרֶךְ הַסִּפְרָה שֶׁבַע בַּמִּסְפָּר אַרְבַּע מֵאוֹת שִׁבְעִים וּשְׁתַּיִם?",
+      "voice": "Leda"
+    },
+    "q11-hint": {
+      "file": "audio/leda/q11-hint.wav",
+      "hash": "018d119351968bc8",
+      "speechText": "בִּדְקוּ בְּאֵיזֶה מָקוֹם נִמְצֵאת הַסִּפְרָה שֶׁבַע: מֵאוֹת, עֲשָׂרוֹת אוֹ יְחִידוֹת.",
+      "voice": "Leda"
+    },
+    "q11-success": {
+      "file": "audio/leda/q11-success.wav",
+      "hash": "f7a994d30e6bf8c9",
+      "speechText": "כָּל הַכָּבוֹד! הַסִּפְרָה שֶׁבַע נִמְצֵאת בִּמְקוֹם הָעֲשָׂרוֹת, וְלָכֵן הָעֵרֶךְ שֶׁלָּהּ הוּא שִׁבְעִים.",
+      "voice": "Leda"
+    },
+    "q12-question": {
+      "file": "audio/leda/q12-question.wav",
+      "hash": "584dfe1f7c2506d5",
+      "speechText": "שְׁאֵלָה 12. בְּאֵיזֶה מִן הַמִּסְפָּרִים סִפְרַת הַמֵּאוֹת הִיא שֵׁשׁ וְסִפְרַת הָאֲחָדוֹת הִיא שָׁלוֹשׁ?",
+      "voice": "Leda"
+    },
+    "q12-hint": {
+      "file": "audio/leda/q12-hint.wav",
+      "hash": "38a961c0ebe842fa",
+      "speechText": "סִפְרַת הַמֵּאוֹת הִיא הַסִּפְרָה הַשְּׂמָאלִית, וְסִפְרַת הָאֲחָדוֹת הִיא הַסִּפְרָה הַיְּמָנִית.",
+      "voice": "Leda"
+    },
+    "q12-success": {
+      "file": "audio/leda/q12-success.wav",
+      "hash": "b2211d5c7f8788e8",
+      "speechText": "כָּל הַכָּבוֹד! בַּמִּסְפָּר שֵׁשׁ מֵאוֹת עֶשְׂרִים וְשָׁלוֹשׁ יֵשׁ שֵׁשׁ מֵאוֹת וְשָׁלוֹשׁ אֲחָדוֹת.",
+      "voice": "Leda"
+    },
+    "q13-question": {
+      "file": "audio/leda/q13-question.wav",
+      "hash": "810955611c734633",
+      "speechText": "שְׁאֵלָה 13. לִי יֵשׁ חָמֵשׁ מֵאוֹת, אֶפֶס עֲשָׂרוֹת וּשְׁמוֹנֶה אֲחָדוֹת. מִי אֲנִי?",
+      "voice": "Leda"
+    },
+    "q13-hint": {
+      "file": "audio/leda/q13-hint.wav",
+      "hash": "2e41295985ea3227",
+      "speechText": "כִּתְבוּ אֶת הַסְּפָרוֹת לְפִי הַסֵּדֶר: מֵאוֹת, עֲשָׂרוֹת, אֲחָדוֹת. אַל תִּשְׁכְּחוּ אֶת הָאֶפֶס.",
+      "voice": "Leda"
+    },
+    "q13-success": {
+      "file": "audio/leda/q13-success.wav",
+      "hash": "ef0f89f2a795e248",
+      "speechText": "כָּל הַכָּבוֹד! חָמֵשׁ מֵאוֹת, אֶפֶס עֲשָׂרוֹת וּשְׁמוֹנֶה אֲחָדוֹת הֵן חָמֵשׁ מֵאוֹת וּשְׁמוֹנֶה.",
+      "voice": "Leda"
+    },
+    "q14-question": {
+      "file": "audio/leda/q14-question.wav",
+      "hash": "b1999d14e76ec330",
+      "speechText": "שְׁאֵלָה 14. אֵיזֶה מִסְפָּר מִתְקַבֵּל מִן הַתַּרְגִּיל: שְׁלוֹשׁ מֵאוֹת וְעוֹד אַרְבָּעִים וְעוֹד תֵּשַׁע?",
+      "voice": "Leda"
+    },
+    "q14-hint": {
+      "file": "audio/leda/q14-hint.wav",
+      "hash": "4d21fad0596f469f",
+      "speechText": "חַבְּרוּ מֵאוֹת, עֲשָׂרוֹת וַאֲחָדוֹת לְפִי הַמְּקוֹמוֹת שֶׁלָּהֶם.",
+      "voice": "Leda"
+    },
+    "q14-success": {
+      "file": "audio/leda/q14-success.wav",
+      "hash": "5d7630290d798b7f",
+      "speechText": "כָּל הַכָּבוֹד! שְׁלוֹשׁ מֵאוֹת וְעוֹד אַרְבָּעִים וְעוֹד תֵּשַׁע שָׁוֶה שְׁלוֹשׁ מֵאוֹת אַרְבָּעִים וְתֵשַׁע.",
+      "voice": "Leda"
+    },
+    "q15-question": {
+      "file": "audio/leda/q15-question.wav",
+      "hash": "7936da39b349e294",
+      "speechText": "שְׁאֵלָה 15. הִתְבּוֹנְנוּ בַּכַּרְטִיסִים וּבַטַּבְלָה: שְׁתֵּי מֵאוֹת, שָׁלוֹשׁ עֲשָׂרוֹת וְחָמֵשׁ אֲחָדוֹת. מָה הַמִּסְפָּר הַמַּתְאִים?",
+      "voice": "Leda"
+    },
+    "q15-hint": {
+      "file": "audio/leda/q15-hint.wav",
+      "hash": "9674125bb749cf90",
+      "speechText": "סִפְרוּ אֶת כַּרְטִיסֵי הַמֵּאוֹת, הָעֲשָׂרוֹת וְהָאֲחָדוֹת, וְכִתְבוּ אוֹתָם לְפִי הַסֵּדֶר.",
+      "voice": "Leda"
+    },
+    "q15-success": {
+      "file": "audio/leda/q15-success.wav",
+      "hash": "92be4c0e3dd4fc45",
+      "speechText": "כָּל הַכָּבוֹד! שְׁתֵּי מֵאוֹת, שָׁלוֹשׁ עֲשָׂרוֹת וְחָמֵשׁ אֲחָדוֹת הֵן מָאתַיִם שְׁלוֹשִׁים וְחָמֵשׁ.",
+      "voice": "Leda"
+    },
+    "q16-question": {
+      "file": "audio/leda/q16-question.wav",
+      "hash": "5a258fd66f7a6fd4",
+      "speechText": "שְׁאֵלָה 16. כַּמָּה עֲשָׂרוֹת שְׁלֵמוֹת יֵשׁ בַּמִּסְפָּר מָאתַיִם וְאַרְבָּעִים?",
+      "voice": "Leda"
+    },
+    "q16-hint": {
+      "file": "audio/leda/q16-hint.wav",
+      "hash": "06bd346ec774936c",
+      "speechText": "בְּכָל מֵאָה יֵשׁ עֶשֶׂר עֲשָׂרוֹת. חַשְּׁבוּ כַּמָּה עֲשָׂרוֹת יֵשׁ בְּמָאתַיִם, וְהוֹסִיפוּ אֶת הָעֲשָׂרוֹת מֵאַרְבָּעִים.",
+      "voice": "Leda"
+    },
+    "q16-success": {
+      "file": "audio/leda/q16-success.wav",
+      "hash": "ca97255b0ee443a7",
+      "speechText": "כָּל הַכָּבוֹד! בְּמָאתַיִם יֵשׁ עֶשְׂרִים עֲשָׂרוֹת, וְעוֹד אַרְבַּע עֲשָׂרוֹת מֵאַרְבָּעִים. בְּסַךְ הַכֹּל עֶשְׂרִים וְאַרְבַּע עֲשָׂרוֹת.",
+      "voice": "Leda"
+    },
+    "decimal-summary-intro-girl": {
+      "file": "audio/leda/decimal-summary-intro-girl.wav",
+      "hash": "5477ca8492a8a5bb",
+      "speechText": "סִיַּמְתְּ אֶת הַבּוֹחַן!",
+      "voice": "Leda"
+    },
+    "decimal-summary-perfect-girl": {
+      "file": "audio/leda/decimal-summary-perfect-girl.wav",
+      "hash": "c46454d4cecd6583",
+      "speechText": "מַדְהִים! אַתְּ אַלּוּפַת הַמִּבְנֶה הָעֶשְׂרוֹנִי!",
+      "voice": "Leda"
+    },
+    "decimal-summary-good-girl": {
+      "file": "audio/leda/decimal-summary-good-girl.wav",
+      "hash": "9c3ea4584a7d4877",
+      "speechText": "אַתְּ שׁוֹלֶטֶת יָפֶה מְאוֹד בַּאֲחָדוֹת, עֲשָׂרוֹת וּמֵאוֹת.",
+      "voice": "Leda"
+    },
+    "decimal-summary-retry-girl": {
+      "file": "audio/leda/decimal-summary-retry-girl.wav",
+      "hash": "883b8b5e4173da41",
+      "speechText": "כְּדַאי לִתְרַגֵּל עוֹד קְצָת וּלְנַסּוֹת שׁוּב.",
+      "voice": "Leda"
+    },
+    "decimal-summary-named-girl": {
+      "file": "audio/leda/decimal-summary-named-girl.wav",
+      "hash": "46d0393606043bb8",
+      "speechText": "כָּל הַכָּבוֹד! סִיַּמְתְּ אֶת בּוֹחַן הַמִּבְנֶה הָעֶשְׂרוֹנִי!",
+      "voice": "Leda"
+    },
+    "decimal-summary-intro-boy": {
+      "file": "audio/leda/decimal-summary-intro-boy.wav",
+      "hash": "0411af38e4c64300",
+      "speechText": "סִיַּמְתָּ אֶת הַבּוֹחַן!",
+      "voice": "Leda"
+    },
+    "decimal-summary-perfect-boy": {
+      "file": "audio/leda/decimal-summary-perfect-boy.wav",
+      "hash": "17d5dd69137af8b5",
+      "speechText": "מַדְהִים! אַתָּה אַלּוּף הַמִּבְנֶה הָעֶשְׂרוֹנִי!",
+      "voice": "Leda"
+    },
+    "decimal-summary-good-boy": {
+      "file": "audio/leda/decimal-summary-good-boy.wav",
+      "hash": "71671f9bb99e2d26",
+      "speechText": "אַתָּה שׁוֹלֵט יָפֶה מְאוֹד בַּאֲחָדוֹת, עֲשָׂרוֹת וּמֵאוֹת.",
+      "voice": "Leda"
+    },
+    "decimal-summary-retry-boy": {
+      "file": "audio/leda/decimal-summary-retry-boy.wav",
+      "hash": "883b8b5e4173da41",
+      "speechText": "כְּדַאי לִתְרַגֵּל עוֹד קְצָת וּלְנַסּוֹת שׁוּב.",
+      "voice": "Leda"
+    },
+    "decimal-summary-named-boy": {
+      "file": "audio/leda/decimal-summary-named-boy.wav",
+      "hash": "af959fc0c6d2e385",
+      "speechText": "כָּל הַכָּבוֹד! סִיַּמְתָּ אֶת בּוֹחַן הַמִּבְנֶה הָעֶשְׂרוֹנִי!",
+      "voice": "Leda"
+    },
+    "welcome-stav": {
+      "file": "audio/leda/welcome-stav.wav",
+      "hash": "e063234c61467e5f",
+      "speechText": "שָׁלוֹם סְתָיו! בּוֹאִי נִתְרַגֵּל מִבְנֶה עֶשְׂרוֹנִי.",
+      "voice": "Leda"
+    },
+    "welcome-tomer": {
+      "file": "audio/leda/welcome-tomer.wav",
+      "hash": "4f81a6b7f0fb9549",
+      "speechText": "שָׁלוֹם תֹּמֶר! בּוֹא נִתְרַגֵּל מִבְנֶה עֶשְׂרוֹנִי.",
+      "voice": "Leda"
+    },
+    "welcome-girl": {
+      "file": "audio/leda/welcome-girl.wav",
+      "hash": "ed321ee43700b348",
+      "speechText": "שָׁלוֹם! בּוֹאִי נִתְרַגֵּל מִבְנֶה עֶשְׂרוֹנִי.",
+      "voice": "Leda"
+    },
+    "welcome-boy": {
+      "file": "audio/leda/welcome-boy.wav",
+      "hash": "04b81b8fe3e91343",
+      "speechText": "שָׁלוֹם! בּוֹא נִתְרַגֵּל מִבְנֶה עֶשְׂרוֹנִי.",
+      "voice": "Leda"
+    }
+  }
+}

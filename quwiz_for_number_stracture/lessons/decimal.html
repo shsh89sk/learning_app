@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>בּוֹחַן הַמִּבְנֶה הָעֶשְׂרוֹנִי</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <link rel="stylesheet" href="../css/app.css">
+</head>
+<body class="text-slate-800 pb-12">
+  <header class="w-full max-w-3xl mx-auto px-4 pt-6 pb-4">
+    <div class="bg-white/90 backdrop-blur-md rounded-3xl shadow-md border-2 border-amber-200 p-4 sm:p-6 flex flex-col gap-4">
+      <div class="flex items-center justify-between gap-3">
+        <a href="../index.html" class="kid-btn bg-slate-100 border-2 border-slate-300 rounded-2xl px-3 py-2 font-bold">חֲזָרָה</a>
+        <div id="child-chip" class="font-extrabold text-amber-900"></div>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-300 to-emerald-400 flex items-center justify-center text-3xl shadow-inner shrink-0">📐</div>
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-amber-900 leading-tight">הַמִּבְנֶה הָעֶשְׂרוֹנִי עַד 1,000</h1>
+          <p class="text-sm sm:text-base text-slate-600 font-medium mt-0.5">16 שְׁאֵלוֹת • אִם טוֹעִים, מְקַבְּלִים רֶמֶז וּמְנַסִּים שׁוּב</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="w-full max-w-3xl mx-auto px-4 space-y-6">
+    <section id="quiz-active-view" class="bg-white rounded-3xl shadow-xl border border-slate-100 overflow-hidden">
+      <div class="bg-slate-50 px-6 py-4 border-b border-slate-100">
+        <div class="flex justify-between items-center text-sm font-bold text-slate-600 mb-2">
+          <span id="question-counter">שְׁאֵלָה 1 מִתּוֹךְ 16</span>
+          <span id="score-badge" class="bg-amber-100 text-amber-800 px-3 py-0.5 rounded-full">⭐ 0 נְקֻדּוֹת</span>
+        </div>
+        <div class="w-full bg-slate-200 rounded-full h-3 overflow-hidden">
+          <div id="progress-bar" class="bg-gradient-to-l from-emerald-400 to-sky-500 h-full rounded-full transition-all duration-500 ease-out" style="width: 6%;"></div>
+        </div>
+      </div>
+
+      <div class="p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-6">
+          <div class="flex-1">
+            <span id="question-category" class="inline-block text-xs font-bold text-sky-600 bg-sky-50 px-2.5 py-1 rounded-lg mb-2"></span>
+            <h2 id="question-text" class="text-xl sm:text-2xl font-bold text-slate-900 leading-relaxed"></h2>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" class="speech-speed-btn kid-btn bg-white text-sky-900 font-extrabold px-3 py-2.5 rounded-2xl border-2 border-sky-300" title="מְהִירוּת הַקְרָאָה" aria-label="מהירות הקראה">1x</button>
+            <button id="tts-btn" class="kid-btn flex items-center gap-2 bg-sky-100 text-sky-800 font-bold px-4 py-2.5 rounded-2xl border border-sky-200">
+              <span class="text-2xl leading-none">🔊</span>
+              <span class="text-sm">הַקְרֵא שְׁאֵלָה</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="visual-container" class="hidden mb-6 p-4 rounded-2xl bg-slate-50 border border-slate-200 flex justify-center items-center"></div>
+        <div id="options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-6"></div>
+
+        <div id="feedback-box" class="hidden p-4 rounded-2xl mb-6 border">
+          <div class="flex items-start gap-3">
+            <span id="feedback-icon" class="text-2xl leading-none"></span>
+            <div>
+              <h3 id="feedback-title" class="font-bold text-lg mb-0.5"></h3>
+              <p id="feedback-explanation" class="text-sm sm:text-base leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+
+        <button id="next-btn" class="hidden w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-sky-600 text-white font-bold text-lg shadow-md">
+          לַשְּׁאֵלָה הַבָּאָה
+        </button>
+      </div>
+    </section>
+
+    <section id="quiz-summary-view" class="hidden bg-white rounded-3xl shadow-xl border border-slate-100 p-6 sm:p-8 text-center space-y-5">
+      <div id="quiz-done-mark" class="done-mark done-mark-lg" title="הַנִּסָּיוֹן הֻשְׁלַם" aria-label="הניסיון הושלם">✓</div>
+      <div class="speech-bubble relative bg-white border-4 border-amber-400 rounded-3xl px-6 py-4 shadow-lg max-w-md mx-auto">
+        <h2 id="quiz-summary-title" class="text-2xl sm:text-3xl font-black text-sky-800 mb-1"></h2>
+        <p id="quiz-summary-score" class="text-xl font-extrabold text-amber-800"></p>
+        <p id="quiz-summary-msg" class="text-base sm:text-lg text-slate-600 font-medium mt-1"></p>
+        <div class="mt-3 flex items-center justify-center gap-2">
+          <button type="button" class="speech-speed-btn kid-btn bg-white text-amber-950 font-extrabold px-3 py-2 rounded-full border-2 border-amber-300 text-sm" title="מְהִירוּת הַקְרָאָה" aria-label="מהירות הקראה">1x</button>
+          <button id="speak-summary" class="kid-btn inline-flex items-center gap-2 bg-amber-100 text-amber-900 font-bold px-4 py-2 rounded-full border border-amber-300 text-sm">🔊 הַשְׁמַע</button>
+        </div>
+      </div>
+      <img src="../img/celebrate.webp" alt="כל הכבוד" class="w-40 h-40 sm:w-48 sm:h-48 object-cover object-top rounded-full border-4 border-white shadow-2xl mx-auto bg-sky-100">
+      <a href="../index.html" class="kid-btn inline-block px-8 py-4 rounded-2xl bg-emerald-500 text-white font-bold text-lg shadow-lg">חֲזָרָה לַבַּיִת</a>
+    </section>
+  </main>
+
+  <script src="../js/profile.js"></script>
+  <script src="../js/progress.js"></script>
+  <script src="../js/speech.js"></script>
+  <script>
+    const LESSON_ID = "decimal-structure";
+    let profile = null;
+    let lesson = null;
+    let session = null;
+    let sessionStartedAt = 0;
+    let quizIdx = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+    let questionTries = 0;
+    let questionHintUsed = false;
+    let questionVoiceUsed = false;
+    let firstAnswerRecorded = false;
+    let questionStartedAt = 0;
+    let lastFeedback = null;
+    let shuffled = [];
+
+    function genderPack() {
+      return lesson.quizSummary[LimudProfile.genderKey(profile)];
+    }
+
+    function speakLine(line) {
+      if (!line) return Promise.resolve();
+      questionVoiceUsed = true;
+      return LimudSpeech.speak(line.id, line.speechText || line.displayText);
+    }
+
+    function shuffleArray(array) {
+      const copy = array.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function startQuiz() {
+      LimudSpeech.resetRate();
+      sessionStartedAt = Date.now();
+      session = LimudProgress.startSession(profile, LESSON_ID);
+      quizIdx = 0;
+      quizScore = 0;
+      lesson.quizQuestions.forEach(function (q) {
+        q.shuffledOptions = shuffleArray(q.options);
+      });
+      document.getElementById("quiz-active-view").classList.remove("hidden");
+      document.getElementById("quiz-summary-view").classList.add("hidden");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      LimudSpeech.stop();
+      quizAnswered = false;
+      questionTries = 0;
+      questionHintUsed = false;
+      questionVoiceUsed = false;
+      firstAnswerRecorded = false;
+      questionStartedAt = Date.now();
+      const q = lesson.quizQuestions[quizIdx];
+      document.getElementById("question-counter").textContent = "שְׁאֵלָה " + (quizIdx + 1) + " מִתּוֹךְ " + lesson.quizQuestions.length;
+      document.getElementById("progress-bar").style.width = (((quizIdx + 1) / lesson.quizQuestions.length) * 100) + "%";
+      document.getElementById("score-badge").textContent = "⭐ " + quizScore + " נְקֻדּוֹת";
+      document.getElementById("question-category").textContent = q.category;
+      document.getElementById("question-text").innerHTML = q.question.displayText;
+      const visual = document.getElementById("visual-container");
+      if (q.visual) {
+        visual.innerHTML = q.visual;
+        visual.classList.remove("hidden");
+      } else {
+        visual.innerHTML = "";
+        visual.classList.add("hidden");
+      }
+      const grid = document.getElementById("options-grid");
+      grid.innerHTML = "";
+      (q.shuffledOptions || q.options).forEach(function (opt) {
+        const btn = document.createElement("button");
+        btn.className = "option-btn kid-btn w-full py-4 px-5 rounded-2xl border-2 border-slate-200 bg-white text-slate-800 font-bold text-xl shadow-sm";
+        btn.dataset.value = opt.value;
+        btn.innerHTML = opt.isLtr ? '<span class="ltr-math">' + opt.label + "</span>" : opt.label;
+        btn.onclick = function () { handleAnswer(opt.value, btn); };
+        grid.appendChild(btn);
+      });
+      document.getElementById("feedback-box").classList.add("hidden");
+      document.getElementById("next-btn").classList.add("hidden");
+      document.getElementById("next-btn").textContent = quizIdx === lesson.quizQuestions.length - 1 ? "לְסִכּוּם הַבּוֹחַן" : "לַשְּׁאֵלָה הַבָּאָה";
+      speakLine(q.question);
+    }
+
+    function handleAnswer(selected, btnEl) {
+      if (quizAnswered) return;
+      const q = lesson.quizQuestions[quizIdx];
+      const feedbackBox = document.getElementById("feedback-box");
+      questionTries += 1;
+      const correct = selected === q.correct;
+      const firstTry = !firstAnswerRecorded && correct;
+      if (!correct) questionHintUsed = true;
+      LimudProgress.recordAttempt({
+        childId: profile.id,
+        sessionId: session.id,
+        lessonId: LESSON_ID,
+        questionId: q.id,
+        fact: q.fact,
+        selected: selected,
+        answer: q.correct,
+        correct: correct,
+        firstTry: firstTry,
+        tries: questionTries,
+        hintUsed: questionHintUsed,
+        voiceUsed: questionVoiceUsed,
+        timeMs: Date.now() - questionStartedAt
+      });
+      firstAnswerRecorded = true;
+      feedbackBox.classList.remove("hidden");
+
+      if (correct) {
+        quizAnswered = true;
+        quizScore += 1;
+        document.getElementById("score-badge").textContent = "⭐ " + quizScore + " נְקֻדּוֹת";
+        btnEl.className = "option-btn kid-btn w-full py-4 px-5 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-emerald-900 font-bold text-xl";
+        feedbackBox.className = "p-4 rounded-2xl mb-6 border bg-emerald-50 border-emerald-200 text-emerald-900";
+        document.getElementById("feedback-icon").textContent = "🎉";
+        document.getElementById("feedback-title").textContent = "כָּל הַכָּבוֹד! תְּשׁוּבָה נְכוֹנָה!";
+        document.getElementById("feedback-explanation").innerHTML = q.explanation.displayText;
+        lastFeedback = q.explanation;
+        document.getElementById("next-btn").classList.remove("hidden");
+        document.getElementById("options-grid").querySelectorAll("button").forEach(function (b) { b.disabled = true; });
+        if (typeof confetti === "function") confetti({ particleCount: 70, spread: 65, origin: { y: 0.65 } });
+        speakLine(q.explanation);
+      } else {
+        btnEl.className = "option-btn kid-btn w-full py-4 px-5 rounded-2xl border-2 border-rose-500 bg-rose-50 text-rose-900 font-bold text-xl";
+        btnEl.disabled = true;
+        feedbackBox.className = "p-4 rounded-2xl mb-6 border bg-amber-50 border-amber-200 text-amber-950";
+        document.getElementById("feedback-icon").textContent = "💡";
+        document.getElementById("feedback-title").textContent = "לֹא נוֹרָא, נְנַסֶּה שׁוּב:";
+        document.getElementById("feedback-explanation").textContent = q.hint.displayText;
+        lastFeedback = q.hint;
+        speakLine(q.hint);
+      }
+    }
+
+    function nextQuestion() {
+      LimudSpeech.stop();
+      if (quizIdx < lesson.quizQuestions.length - 1) {
+        quizIdx += 1;
+        renderQuestion();
+      } else {
+        showSummary();
+      }
+    }
+
+    function showSummary() {
+      document.getElementById("quiz-active-view").classList.add("hidden");
+      document.getElementById("quiz-summary-view").classList.remove("hidden");
+      const pack = genderPack();
+      const total = lesson.quizQuestions.length;
+      const percent = Math.round((quizScore / total) * 100);
+      let msg = pack.retry;
+      if (percent >= 85) msg = pack.perfect;
+      else if (percent >= 60) msg = pack.good;
+      document.getElementById("quiz-summary-title").textContent = pack.intro.displayText;
+      document.getElementById("quiz-summary-score").textContent = quizScore + " מִתּוֹךְ " + total;
+      document.getElementById("quiz-summary-msg").textContent = msg.displayText;
+      LimudProgress.finishSession(session.id, quizScore, total, sessionStartedAt);
+      if (typeof confetti === "function") confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
+      speakLine(quizScore === total ? pack.namedPerfect : pack.intro);
+    }
+
+    document.getElementById("tts-btn").addEventListener("click", function () {
+      LimudSpeech.unlock();
+      speakLine(lesson.quizQuestions[quizIdx].question);
+    });
+    document.getElementById("next-btn").addEventListener("click", nextQuestion);
+    document.getElementById("speak-summary").addEventListener("click", function () {
+      const pack = genderPack();
+      speakLine(quizScore === lesson.quizQuestions.length ? pack.namedPerfect : pack.intro);
+    });
+
+    async function boot() {
+      profile = LimudProfile.getProfile();
+      if (!profile) {
+        window.location.href = "../index.html";
+        return;
+      }
+      document.getElementById("child-chip").textContent = profile.avatar + " " + profile.nameNikud;
+      LimudSpeech.bindSpeedUi();
+      LimudSpeech.resetRate();
+      await LimudSpeech.loadManifest("../");
+      const res = await fetch("../data/decimal.json", { cache: "no-store" });
+      lesson = await res.json();
+      startQuiz();
+    }
+
+    document.body.addEventListener("click", function unlockOnce() {
+      LimudSpeech.unlock();
+      document.body.removeEventListener("click", unlockOnce);
+    }, { once: true });
+
+    boot();
+  </script>
+</body>
+</html>

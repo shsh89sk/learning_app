@@ -1,0 +1,509 @@
+{
+  "id": "decimal-structure",
+  "title": "הַמִּבְנֶה הָעֶשְׂרוֹנִי עַד 1,000",
+  "quizQuestions": [
+    {
+      "id": "q1",
+      "fact": "המספר הקודם ל-581",
+      "category": "לוּחַ הָאֶלֶף • עַמּוּד 113, תַּרְגִּיל 1",
+      "question": {
+        "id": "q1-question",
+        "displayText": "הַשְׁלִימוּ אֶת הַמִּסְפָּר: אֵיזֶה מִסְפָּר קוֹדֵם לַ־581?",
+        "speechText": "שְׁאֵלָה 1. הַשְׁלִימוּ אֶת הַמִּסְפָּר: אֵיזֶה מִסְפָּר קוֹדֵם לַחֲמֵשׁ מֵאוֹת שְׁמוֹנִים וְאֶחָד?"
+      },
+      "options": [
+        { "label": "580", "value": "580", "isLtr": true },
+        { "label": "582", "value": "582", "isLtr": true },
+        { "label": "579", "value": "579", "isLtr": true },
+        { "label": "571", "value": "571", "isLtr": true }
+      ],
+      "correct": "580",
+      "hint": {
+        "id": "q1-hint",
+        "displayText": "הַמִּסְפָּר הַקּוֹדֵם נִמְצָא מִסְפָּר אֶחָד לִפְנֵי. חַשְּׁבוּ: 581 פָּחוֹת 1.",
+        "speechText": "הַמִּסְפָּר הַקּוֹדֵם נִמְצָא מִסְפָּר אֶחָד לִפְנֵי. חַשְּׁבוּ: חֲמֵשׁ מֵאוֹת שְׁמוֹנִים וְאֶחָד פָּחוֹת אֶחָד."
+      },
+      "explanation": {
+        "id": "q1-success",
+        "displayText": "הַמִּסְפָּר הַקּוֹדֵם לְמִסְפָּר נִמְצָא מִסְפָּר אֶחָד לְפָנָיו: 581 פָּחוֹת 1 שָׁוֶה 580.",
+        "speechText": "כָּל הַכָּבוֹד! חֲמֵשׁ מֵאוֹת שְׁמוֹנִים וְאֶחָד פָּחוֹת אֶחָד שָׁוֶה חֲמֵשׁ מֵאוֹת שְׁמוֹנִים."
+      },
+      "visual": null
+    },
+    {
+      "id": "q2",
+      "fact": "המספר העוקב ל-569",
+      "category": "לוּחַ הָאֶלֶף • עַמּוּד 113, תַּרְגִּיל 1",
+      "question": {
+        "id": "q2-question",
+        "displayText": "אֵיזֶה מִסְפָּר הוּא הָעוֹקֵב לַ־569?",
+        "speechText": "שְׁאֵלָה 2. אֵיזֶה מִסְפָּר הוּא הָעוֹקֵב לַחֲמֵשׁ מֵאוֹת שִׁשִּׁים וְתֵשַׁע?"
+      },
+      "options": [
+        { "label": "570", "value": "570", "isLtr": true },
+        { "label": "568", "value": "568", "isLtr": true },
+        { "label": "579", "value": "579", "isLtr": true },
+        { "label": "560", "value": "560", "isLtr": true }
+      ],
+      "correct": "570",
+      "hint": {
+        "id": "q2-hint",
+        "displayText": "הַמִּסְפָּר הָעוֹקֵב בָּא מִיָּד אַחֲרֵי. חַשְּׁבוּ: 569 וְעוֹד 1.",
+        "speechText": "הַמִּסְפָּר הָעוֹקֵב בָּא מִיָּד אַחֲרֵי. חַשְּׁבוּ: חֲמֵשׁ מֵאוֹת שִׁשִּׁים וְתֵשַׁע וְעוֹד אֶחָד."
+      },
+      "explanation": {
+        "id": "q2-success",
+        "displayText": "הַמִּסְפָּר הָעוֹקֵב הוּא הַמִּסְפָּר שֶׁבָּא מִיָּד אַחֲרֵי: 569 וְעוֹד 1 שָׁוֶה 570.",
+        "speechText": "כָּל הַכָּבוֹד! חֲמֵשׁ מֵאוֹת שִׁשִּׁים וְתֵשַׁע וְעוֹד אֶחָד שָׁוֶה חֲמֵשׁ מֵאוֹת שִׁבְעִים."
+      },
+      "visual": null
+    },
+    {
+      "id": "q3",
+      "fact": "ספרת העשרות היא 6",
+      "category": "סִפְרַת הָעֲשָׂרוֹת • עַמּוּד 113, תַּרְגִּיל 1",
+      "question": {
+        "id": "q3-question",
+        "displayText": "בְּאֵיזֶה מִן הַמִּסְפָּרִים הַבָּאִים סִפְרַת הָעֲשָׂרוֹת הִיא 6?",
+        "speechText": "שְׁאֵלָה 3. בְּאֵיזֶה מִן הַמִּסְפָּרִים הַבָּאִים סִפְרַת הָעֲשָׂרוֹת הִיא שֵׁשׁ?"
+      },
+      "options": [
+        { "label": "567", "value": "567", "isLtr": true },
+        { "label": "576", "value": "576", "isLtr": true },
+        { "label": "650", "value": "650", "isLtr": true },
+        { "label": "546", "value": "546", "isLtr": true }
+      ],
+      "correct": "567",
+      "hint": {
+        "id": "q3-hint",
+        "displayText": "סִפְרַת הָעֲשָׂרוֹת הִיא הַסִּפְרָה הָאֶמְצָעִית בְּמִסְפָּר בֶּן שָׁלוֹשׁ סְפָרוֹת.",
+        "speechText": "סִפְרַת הָעֲשָׂרוֹת הִיא הַסִּפְרָה הָאֶמְצָעִית בְּמִסְפָּר בֶּן שָׁלוֹשׁ סְפָרוֹת."
+      },
+      "explanation": {
+        "id": "q3-success",
+        "displayText": "בַּמִּסְפָּר 567 יֵשׁ 5 מֵאוֹת, 6 עֲשָׂרוֹת וְ־7 יְחִידוֹת. לָכֵן סִפְרַת הָעֲשָׂרוֹת הִיא 6.",
+        "speechText": "כָּל הַכָּבוֹד! בַּמִּסְפָּר חֲמֵשׁ מֵאוֹת שִׁשִּׁים וְשֶׁבַע, סִפְרַת הָעֲשָׂרוֹת הִיא שֵׁשׁ."
+      },
+      "visual": null
+    },
+    {
+      "id": "q4",
+      "fact": "מספר משמאל ל-560",
+      "category": "יָשָׁר הַמִּסְפָּרִים • עַמּוּד 113, תַּרְגִּיל 2",
+      "question": {
+        "id": "q4-question",
+        "displayText": "הִתְבּוֹנְנוּ בְּיָשָׁר הַמִּסְפָּרִים. אֵיזֶה מִסְפָּר מִן הַבָּאִים נִמְצָא מִשְּׂמֹאל לַ־560 (קָטָן מִ־560)?",
+        "speechText": "שְׁאֵלָה 4. הִתְבּוֹנְנוּ בְּיָשָׁר הַמִּסְפָּרִים. אֵיזֶה מִסְפָּר מִן הַבָּאִים נִמְצָא מִשְּׂמֹאל לַחֲמֵשׁ מֵאוֹת שִׁשִּׁים, כְּלוֹמַר קָטָן מֵחֲמֵשׁ מֵאוֹת שִׁשִּׁים?"
+      },
+      "options": [
+        { "label": "558", "value": "558", "isLtr": true },
+        { "label": "575", "value": "575", "isLtr": true },
+        { "label": "609", "value": "609", "isLtr": true },
+        { "label": "624", "value": "624", "isLtr": true }
+      ],
+      "correct": "558",
+      "hint": {
+        "id": "q4-hint",
+        "displayText": "עַל יָשָׁר הַמִּסְפָּרִים, מִסְפָּרִים קְטַנִּים יוֹתֵר נִמְצָאִים מִשְּׂמֹאל. חַפְּשׂוּ מִסְפָּר שֶׁקָּטָן מִ־560.",
+        "speechText": "עַל יָשָׁר הַמִּסְפָּרִים, מִסְפָּרִים קְטַנִּים יוֹתֵר נִמְצָאִים מִשְּׂמֹאל. חַפְּשׂוּ מִסְפָּר שֶׁקָּטָן מֵחֲמֵשׁ מֵאוֹת שִׁשִּׁים."
+      },
+      "explanation": {
+        "id": "q4-success",
+        "displayText": "כָּל מִסְפָּר שֶׁקָּטָן מִ־560 נִמְצָא מִשְּׂמֹאל לוֹ עַל יָשָׁר הַמִּסְפָּרִים. 558 קָטָן מִ־560.",
+        "speechText": "כָּל הַכָּבוֹד! חֲמֵשׁ מֵאוֹת חֲמִשִּׁים וּשְׁמוֹנֶה קָטָן מֵחֲמֵשׁ מֵאוֹת שִׁשִּׁים, וְלָכֵן הוּא מִשְּׂמֹאל."
+      },
+      "visual": "<svg viewBox=\"0 0 460 90\" class=\"w-full max-w-lg h-auto\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"20\" y1=\"45\" x2=\"435\" y2=\"45\" stroke=\"#0284c7\" stroke-width=\"4\" stroke-linecap=\"round\"/><polygon points=\"445,45 432,37 432,53\" fill=\"#0284c7\"/><g font-family=\"Rubik, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\"><line x1=\"55\" y1=\"35\" x2=\"55\" y2=\"55\" stroke=\"#0284c7\" stroke-width=\"3\"/><text x=\"55\" y=\"76\">560</text><line x1=\"108\" y1=\"37\" x2=\"108\" y2=\"53\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><text x=\"108\" y=\"76\">570</text><line x1=\"161\" y1=\"37\" x2=\"161\" y2=\"53\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><text x=\"161\" y=\"76\">580</text><line x1=\"214\" y1=\"37\" x2=\"214\" y2=\"53\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><text x=\"214\" y=\"76\">590</text><line x1=\"267\" y1=\"37\" x2=\"267\" y2=\"53\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><text x=\"267\" y=\"76\">600</text><line x1=\"320\" y1=\"37\" x2=\"320\" y2=\"53\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><text x=\"320\" y=\"76\">610</text><line x1=\"373\" y1=\"37\" x2=\"373\" y2=\"53\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><text x=\"373\" y=\"76\">620</text><line x1=\"420\" y1=\"37\" x2=\"420\" y2=\"53\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><text x=\"420\" y=\"76\">630</text></g><circle cx=\"32\" cy=\"24\" r=\"11\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/><text x=\"32\" y=\"29\" font-family=\"Rubik, sans-serif\" font-size=\"13\" font-weight=\"900\" fill=\"#b45309\" text-anchor=\"middle\">?</text></svg>"
+    },
+    {
+      "id": "q5",
+      "fact": "השוואת 303 ו-205",
+      "category": "כֶּסֶף וְהַשְׁוָאָה • עַמּוּד 113, תַּרְגִּיל 3",
+      "question": {
+        "id": "q5-question",
+        "displayText": "בַּצַּד הַיְּמָנִי יֵשׁ 205 שֶׁקֶל, וּבַצַּד הַשְּׂמָאלִי יֵשׁ 303 שֶׁקֶל. מָה הַסִּימָן הַמַּתְאִים בֵּין 303 לְ־205?",
+        "speechText": "שְׁאֵלָה 5. בַּצַּד הַיְּמָנִי יֵשׁ מָאתַיִם וַחֲמִשָּׁה שֶׁקֶל, וּבַצַּד הַשְּׂמָאלִי יֵשׁ שְׁלוֹשׁ מֵאוֹת וְשָׁלוֹשׁ שֶׁקֶל. מָה הַסִּימָן הַמַּתְאִים בֵּין שְׁלוֹשׁ מֵאוֹת וְשָׁלוֹשׁ לְמָאתַיִם וַחֲמִשָּׁה?"
+      },
+      "options": [
+        { "label": "303 > 205", "value": "303 > 205", "isLtr": true },
+        { "label": "303 < 205", "value": "303 < 205", "isLtr": true },
+        { "label": "303 = 205", "value": "303 = 205", "isLtr": true }
+      ],
+      "correct": "303 > 205",
+      "hint": {
+        "id": "q5-hint",
+        "displayText": "הַשְׁווּ אֶת סִפְרַת הַמֵּאוֹת. 3 מֵאוֹת גְּדוֹלוֹת מִ־2 מֵאוֹת.",
+        "speechText": "הַשְׁווּ אֶת סִפְרַת הַמֵּאוֹת. שָׁלוֹשׁ מֵאוֹת גְּדוֹלוֹת מִשְּׁתֵּי מֵאוֹת."
+      },
+      "explanation": {
+        "id": "q5-success",
+        "displayText": "303 גָּדוֹל מִ־205, לָכֵן הַסִּימָן הַנָּכוֹן הוּא 303 > 205.",
+        "speechText": "כָּל הַכָּבוֹד! שְׁלוֹשׁ מֵאוֹת וְשָׁלוֹשׁ גָּדוֹל מִמָּאתַיִם וַחֲמִשָּׁה."
+      },
+      "visual": "<div class=\"w-full grid grid-cols-1 sm:grid-cols-2 gap-4\"><div class=\"bg-sky-50 border-2 border-sky-200 rounded-xl p-3 text-center\"><div class=\"text-xs font-bold text-sky-700 mb-2\">הַצַּד הַיְּמָנִי: 205 ₪</div><div class=\"flex flex-wrap justify-center gap-1.5 mb-2\"><span class=\"px-2.5 py-1 rounded bg-amber-300 border border-amber-500 text-amber-950 font-black text-xs shadow-sm\">100 ₪</span><span class=\"px-2.5 py-1 rounded bg-amber-300 border border-amber-500 text-amber-950 font-black text-xs shadow-sm\">100 ₪</span></div><div class=\"flex justify-center gap-1\"><span class=\"w-6 h-6 rounded-full bg-slate-300 border border-slate-500 text-slate-900 font-bold text-[11px] flex items-center justify-center\">1</span><span class=\"w-6 h-6 rounded-full bg-slate-300 border border-slate-500 text-slate-900 font-bold text-[11px] flex items-center justify-center\">1</span><span class=\"w-6 h-6 rounded-full bg-slate-300 border border-slate-500 text-slate-900 font-bold text-[11px] flex items-center justify-center\">1</span><span class=\"w-6 h-6 rounded-full bg-slate-300 border border-slate-500 text-slate-900 font-bold text-[11px] flex items-center justify-center\">1</span><span class=\"w-6 h-6 rounded-full bg-slate-300 border border-slate-500 text-slate-900 font-bold text-[11px] flex items-center justify-center\">1</span></div></div><div class=\"bg-emerald-50 border-2 border-emerald-200 rounded-xl p-3 text-center\"><div class=\"text-xs font-bold text-emerald-700 mb-2\">הַצַּד הַשְּׂמָאלִי: 303 ₪</div><div class=\"flex flex-wrap justify-center gap-1.5 mb-2\"><span class=\"px-2.5 py-1 rounded bg-amber-300 border border-amber-500 text-amber-950 font-black text-xs shadow-sm\">100 ₪</span><span class=\"px-2 py-1 rounded bg-green-300 border border-green-500 text-green-950 font-black text-xs shadow-sm\">50 ₪</span><span class=\"px-2 py-1 rounded bg-green-300 border border-green-500 text-green-950 font-black text-xs shadow-sm\">50 ₪</span><span class=\"px-2 py-1 rounded bg-green-300 border border-green-500 text-green-950 font-black text-xs shadow-sm\">50 ₪</span><span class=\"px-2 py-1 rounded bg-green-300 border border-green-500 text-green-950 font-black text-xs shadow-sm\">50 ₪</span></div><div class=\"flex justify-center gap-1\"><span class=\"w-6 h-6 rounded-full bg-slate-300 border border-slate-500 text-slate-900 font-bold text-[11px] flex items-center justify-center\">1</span><span class=\"w-6 h-6 rounded-full bg-slate-300 border border-slate-500 text-slate-900 font-bold text-[11px] flex items-center justify-center\">1</span><span class=\"w-6 h-6 rounded-full bg-slate-300 border border-slate-500 text-slate-900 font-bold text-[11px] flex items-center justify-center\">1</span></div></div></div>"
+    },
+    {
+      "id": "q6",
+      "fact": "סדרה 710 720 730",
+      "category": "סְדָרוֹת בִּקְפִיצוֹת שָׁווֹת • עַמּוּד 114, תַּרְגִּיל 4",
+      "question": {
+        "id": "q6-question",
+        "displayText": "הַשְׁלִימוּ אֶת הַסִּדְרָה בִּקְפִיצוֹת שָׁווֹת: <span class='ltr-math text-sky-700 font-black'>710, 720, 730, ___</span>",
+        "speechText": "שְׁאֵלָה 6. הַשְׁלִימוּ אֶת הַסִּדְרָה בִּקְפִיצוֹת שָׁווֹת: שְׁבַע מֵאוֹת וְעֶשֶׂר, שְׁבַע מֵאוֹת וְעֶשְׂרִים, שְׁבַע מֵאוֹת וּשְׁלוֹשִׁים, וּמָה הַמִּסְפָּר הַבָּא?"
+      },
+      "options": [
+        { "label": "740", "value": "740", "isLtr": true },
+        { "label": "731", "value": "731", "isLtr": true },
+        { "label": "750", "value": "750", "isLtr": true },
+        { "label": "830", "value": "830", "isLtr": true }
+      ],
+      "correct": "740",
+      "hint": {
+        "id": "q6-hint",
+        "displayText": "בִּדְקוּ כַּמָּה מוֹסִיפִים בְּכָל קְפִיצָה. הַהֶפְרֵשׁ בֵּין 710 לְ־720 הוּא 10.",
+        "speechText": "בִּדְקוּ כַּמָּה מוֹסִיפִים בְּכָל קְפִיצָה. הַהֶפְרֵשׁ בֵּין שְׁבַע מֵאוֹת וְעֶשֶׂר לִשְׁבַע מֵאוֹת וְעֶשְׂרִים הוּא עֶשֶׂר."
+      },
+      "explanation": {
+        "id": "q6-success",
+        "displayText": "הַסִּדְרָה קוֹפֶצֶת בְּ־10 בְּכָל פַּעַם: 730 וְעוֹד 10 שָׁוֶה 740.",
+        "speechText": "כָּל הַכָּבוֹד! הַסִּדְרָה קוֹפֶצֶת בְּעֶשֶׂר. שְׁבַע מֵאוֹת וּשְׁלוֹשִׁים וְעוֹד עֶשֶׂר שָׁוֶה שְׁבַע מֵאוֹת וְאַרְבָּעִים."
+      },
+      "visual": null
+    },
+    {
+      "id": "q7",
+      "fact": "מספר בין 227 ל-234",
+      "category": "אִי־שִׁוְיוֹן • עַמּוּד 114, תַּרְגִּיל 5",
+      "question": {
+        "id": "q7-question",
+        "displayText": "אֵיזֶה מִסְפָּר מַתְאִים לְהַשְׁלִים אֶת הַפָּסוּק: <span class='ltr-math text-sky-700 font-black'>227 &lt; ___ &lt; 234</span>?",
+        "speechText": "שְׁאֵלָה 7. אֵיזֶה מִסְפָּר מַתְאִים לְהַשְׁלִים אֶת הַפָּסוּק: גָּדוֹל מִמָּאתַיִם עֶשְׂרִים וְשֶׁבַע וְקָטָן מִמָּאתַיִם שְׁלוֹשִׁים וְאַרְבַּע?"
+      },
+      "options": [
+        { "label": "230", "value": "230", "isLtr": true },
+        { "label": "225", "value": "225", "isLtr": true },
+        { "label": "235", "value": "235", "isLtr": true },
+        { "label": "240", "value": "240", "isLtr": true }
+      ],
+      "correct": "230",
+      "hint": {
+        "id": "q7-hint",
+        "displayText": "חַפְּשׂוּ מִסְפָּר שֶׁהוּא גָּדוֹל מִ־227 וְגַם קָטָן מִ־234.",
+        "speechText": "חַפְּשׂוּ מִסְפָּר שֶׁהוּא גָּדוֹל מִמָּאתַיִם עֶשְׂרִים וְשֶׁבַע וְגַם קָטָן מִמָּאתַיִם שְׁלוֹשִׁים וְאַרְבַּע."
+      },
+      "explanation": {
+        "id": "q7-success",
+        "displayText": "אָנוּ מְחַפְּשִׂים מִסְפָּר שֶׁהוּא גָּדוֹל מִ־227 וְקָטָן מִ־234. הַמִּסְפָּר 230 נִמְצָא בֵּינֵיהֶם!",
+        "speechText": "כָּל הַכָּבוֹד! מָאתַיִם וּשְׁלוֹשִׁים גָּדוֹל מִמָּאתַיִם עֶשְׂרִים וְשֶׁבַע וְקָטָן מִמָּאתַיִם שְׁלוֹשִׁים וְאַרְבַּע."
+      },
+      "visual": null
+    },
+    {
+      "id": "q8",
+      "fact": "4 מאות ו-4 יחידות",
+      "category": "טַבְלַת הַמִּבְנֶה הָעֶשְׂרוֹנִי • עַמּוּד 114, תַּרְגִּיל 6",
+      "question": {
+        "id": "q8-question",
+        "displayText": "הִתְבּוֹנְנוּ בַּכַּרְטִיסִים: 4 מֵאוֹת וְ־4 יְחִידוֹת. מָה הַמִּסְפָּר הַמַּתְאִים?",
+        "speechText": "שְׁאֵלָה 8. הִתְבּוֹנְנוּ בַּכַּרְטִיסִים: אַרְבַּע מֵאוֹת וְאַרְבַּע יְחִידוֹת. מָה הַמִּסְפָּר הַמַּתְאִים?"
+      },
+      "options": [
+        { "label": "404", "value": "404", "isLtr": true },
+        { "label": "440", "value": "440", "isLtr": true },
+        { "label": "44", "value": "44", "isLtr": true },
+        { "label": "414", "value": "414", "isLtr": true }
+      ],
+      "correct": "404",
+      "hint": {
+        "id": "q8-hint",
+        "displayText": "אֵין כָּאן עֲשָׂרוֹת. כְּדֵי לִכְתֹּב אֶת הַמִּסְפָּר צָרִיךְ לָשִׂים 0 בִּמְקוֹם הָעֲשָׂרוֹת.",
+        "speechText": "אֵין כָּאן עֲשָׂרוֹת. כְּדֵי לִכְתֹּב אֶת הַמִּסְפָּר צָרִיךְ לָשִׂים אֶפֶס בִּמְקוֹם הָעֲשָׂרוֹת."
+      },
+      "explanation": {
+        "id": "q8-success",
+        "displayText": "יֵשׁ 4 מֵאוֹת, 0 עֲשָׂרוֹת וְ־4 יְחִידוֹת. חָשׁוּב לִכְתֹּב 0 בִּמְקוֹם הָעֲשָׂרוֹת, לָכֵן הַמִּסְפָּר הוּא 404.",
+        "speechText": "כָּל הַכָּבוֹד! אַרְבַּע מֵאוֹת, אֶפֶס עֲשָׂרוֹת וְאַרְבַּע יְחִידוֹת הֵן אַרְבַּע מֵאוֹת וְאַרְבַּע."
+      },
+      "visual": "<div class=\"w-full flex flex-col items-center gap-3\"><div class=\"flex flex-wrap justify-center gap-2\"><div class=\"flex gap-1.5 bg-orange-50 p-2 rounded-xl border border-orange-200\"><span class=\"px-2 py-1 rounded bg-orange-400 text-white font-black text-xs shadow-sm\">100</span><span class=\"px-2 py-1 rounded bg-orange-400 text-white font-black text-xs shadow-sm\">100</span><span class=\"px-2 py-1 rounded bg-orange-400 text-white font-black text-xs shadow-sm\">100</span><span class=\"px-2 py-1 rounded bg-orange-400 text-white font-black text-xs shadow-sm\">100</span></div><div class=\"flex gap-1.5 bg-indigo-50 p-2 rounded-xl border border-indigo-200\"><span class=\"w-6 h-6 rounded bg-indigo-500 text-white font-black text-xs flex items-center justify-center shadow-sm\">1</span><span class=\"w-6 h-6 rounded bg-indigo-500 text-white font-black text-xs flex items-center justify-center shadow-sm\">1</span><span class=\"w-6 h-6 rounded bg-indigo-500 text-white font-black text-xs flex items-center justify-center shadow-sm\">1</span><span class=\"w-6 h-6 rounded bg-indigo-500 text-white font-black text-xs flex items-center justify-center shadow-sm\">1</span></div></div><table class=\"w-full max-w-xs border-collapse text-center text-sm font-bold rounded-lg overflow-hidden border border-slate-300\"><tr class=\"bg-slate-200 text-slate-700\"><th class=\"p-1.5 border border-slate-300\">מֵאוֹת</th><th class=\"p-1.5 border border-slate-300\">עֲשָׂרוֹת</th><th class=\"p-1.5 border border-slate-300\">יְחִידוֹת</th></tr><tr class=\"bg-white text-lg text-sky-700\"><td class=\"p-2 border border-slate-300\">4</td><td class=\"p-2 border border-slate-300 text-slate-400\">0</td><td class=\"p-2 border border-slate-300\">4</td></tr></table></div>"
+    },
+    {
+      "id": "q9",
+      "fact": "654 + 30",
+      "category": "חִבּוּר וְחִסּוּר • עַמּוּד 114, תַּרְגִּיל 7",
+      "question": {
+        "id": "q9-question",
+        "displayText": "פִּתְרוּ אֶת הַתַּרְגִּיל: <span class='ltr-math text-sky-700 font-black'>654 + 30 = ___</span>",
+        "speechText": "שְׁאֵלָה 9. פִּתְרוּ אֶת הַתַּרְגִּיל: שֵׁשׁ מֵאוֹת חֲמִשִּׁים וְאַרְבַּע וְעוֹד שְׁלוֹשִׁים שָׁוֶה כַּמָּה?"
+      },
+      "options": [
+        { "label": "684", "value": "684", "isLtr": true },
+        { "label": "657", "value": "657", "isLtr": true },
+        { "label": "954", "value": "954", "isLtr": true },
+        { "label": "624", "value": "624", "isLtr": true }
+      ],
+      "correct": "684",
+      "hint": {
+        "id": "q9-hint",
+        "displayText": "מוֹסִיפִים 3 עֲשָׂרוֹת. שַׁנּוּ רַק אֶת סִפְרַת הָעֲשָׂרוֹת.",
+        "speechText": "מוֹסִיפִים שָׁלוֹשׁ עֲשָׂרוֹת. שַׁנּוּ רַק אֶת סִפְרַת הָעֲשָׂרוֹת."
+      },
+      "explanation": {
+        "id": "q9-success",
+        "displayText": "אָנוּ מוֹסִיפִים 3 עֲשָׂרוֹת לְסִפְרַת הָעֲשָׂרוֹת: 5 עֲשָׂרוֹת וְעוֹד 3 עֲשָׂרוֹת הֵן 8 עֲשָׂרוֹת. הַתּוֹצָאָה: 684.",
+        "speechText": "כָּל הַכָּבוֹד! חָמֵשׁ עֲשָׂרוֹת וְעוֹד שָׁלוֹשׁ עֲשָׂרוֹת הֵן שְׁמוֹנֶה עֲשָׂרוֹת. הַתּוֹצָאָה שֵׁשׁ מֵאוֹת שְׁמוֹנִים וְאַרְבַּע."
+      },
+      "visual": null
+    },
+    {
+      "id": "q10",
+      "fact": "654 - 300",
+      "category": "חִבּוּר וְחִסּוּר • עַמּוּד 114, תַּרְגִּיל 7",
+      "question": {
+        "id": "q10-question",
+        "displayText": "פִּתְרוּ אֶת הַתַּרְגִּיל: <span class='ltr-math text-sky-700 font-black'>654 - 300 = ___</span>",
+        "speechText": "שְׁאֵלָה 10. פִּתְרוּ אֶת הַתַּרְגִּיל: שֵׁשׁ מֵאוֹת חֲמִשִּׁים וְאַרְבַּע פָּחוֹת שְׁלוֹשׁ מֵאוֹת שָׁוֶה כַּמָּה?"
+      },
+      "options": [
+        { "label": "354", "value": "354", "isLtr": true },
+        { "label": "624", "value": "624", "isLtr": true },
+        { "label": "651", "value": "651", "isLtr": true },
+        { "label": "954", "value": "954", "isLtr": true }
+      ],
+      "correct": "354",
+      "hint": {
+        "id": "q10-hint",
+        "displayText": "מְחַסְּרִים 3 מֵאוֹת. שַׁנּוּ רַק אֶת סִפְרַת הַמֵּאוֹת.",
+        "speechText": "מְחַסְּרִים שָׁלוֹשׁ מֵאוֹת. שַׁנּוּ רַק אֶת סִפְרַת הַמֵּאוֹת."
+      },
+      "explanation": {
+        "id": "q10-success",
+        "displayText": "אָנוּ מְחַסְּרִים 3 מֵאוֹת מִסִּפְרַת הַמֵּאוֹת: 6 מֵאוֹת פָּחוֹת 3 מֵאוֹת הֵן 3 מֵאוֹת. הַתּוֹצָאָה: 354.",
+        "speechText": "כָּל הַכָּבוֹד! שֵׁשׁ מֵאוֹת פָּחוֹת שָׁלוֹשׁ מֵאוֹת הֵן שָׁלוֹשׁ מֵאוֹת. הַתּוֹצָאָה שְׁלוֹשׁ מֵאוֹת חֲמִשִּׁים וְאַרְבַּע."
+      },
+      "visual": null
+    },
+    {
+      "id": "q11",
+      "fact": "ערך הספרה 7 ב-472",
+      "category": "עֵרֶךְ הַסִּפְרָה • אֲחָדוֹת, עֲשָׂרוֹת וּמֵאוֹת",
+      "question": {
+        "id": "q11-question",
+        "displayText": "מָה עֵרֶךְ הַסִּפְרָה 7 בַּמִּסְפָּר <span class='ltr-math text-sky-700 font-black'>472</span>?",
+        "speechText": "שְׁאֵלָה 11. מָה עֵרֶךְ הַסִּפְרָה שֶׁבַע בַּמִּסְפָּר אַרְבַּע מֵאוֹת שִׁבְעִים וּשְׁתַּיִם?"
+      },
+      "options": [
+        { "label": "70", "value": "70", "isLtr": true },
+        { "label": "7", "value": "7", "isLtr": true },
+        { "label": "700", "value": "700", "isLtr": true },
+        { "label": "72", "value": "72", "isLtr": true }
+      ],
+      "correct": "70",
+      "hint": {
+        "id": "q11-hint",
+        "displayText": "בִּדְקוּ בְּאֵיזֶה מָקוֹם נִמְצֵאת הַסִּפְרָה 7: מֵאוֹת, עֲשָׂרוֹת אוֹ יְחִידוֹת.",
+        "speechText": "בִּדְקוּ בְּאֵיזֶה מָקוֹם נִמְצֵאת הַסִּפְרָה שֶׁבַע: מֵאוֹת, עֲשָׂרוֹת אוֹ יְחִידוֹת."
+      },
+      "explanation": {
+        "id": "q11-success",
+        "displayText": "הַסִּפְרָה 7 נִמְצֵאת בִּמְקוֹם הָעֲשָׂרוֹת, לָכֵן הָעֵרֶךְ שֶׁלָּהּ הוּא 7 עֲשָׂרוֹת, כְּלוֹמַר 70.",
+        "speechText": "כָּל הַכָּבוֹד! הַסִּפְרָה שֶׁבַע נִמְצֵאת בִּמְקוֹם הָעֲשָׂרוֹת, וְלָכֵן הָעֵרֶךְ שֶׁלָּהּ הוּא שִׁבְעִים."
+      },
+      "visual": null
+    },
+    {
+      "id": "q12",
+      "fact": "מאות 6 ואחדות 3",
+      "category": "מְקוֹם הַסִּפְרָה • אֲחָדוֹת, עֲשָׂרוֹת וּמֵאוֹת",
+      "question": {
+        "id": "q12-question",
+        "displayText": "בְּאֵיזֶה מִן הַמִּסְפָּרִים סִפְרַת הַמֵּאוֹת הִיא 6 וְסִפְרַת הָאֲחָדוֹת הִיא 3?",
+        "speechText": "שְׁאֵלָה 12. בְּאֵיזֶה מִן הַמִּסְפָּרִים סִפְרַת הַמֵּאוֹת הִיא שֵׁשׁ וְסִפְרַת הָאֲחָדוֹת הִיא שָׁלוֹשׁ?"
+      },
+      "options": [
+        { "label": "623", "value": "623", "isLtr": true },
+        { "label": "326", "value": "326", "isLtr": true },
+        { "label": "632", "value": "632", "isLtr": true },
+        { "label": "263", "value": "263", "isLtr": true }
+      ],
+      "correct": "623",
+      "hint": {
+        "id": "q12-hint",
+        "displayText": "סִפְרַת הַמֵּאוֹת הִיא הַסִּפְרָה הַשְּׂמָאלִית, וְסִפְרַת הָאֲחָדוֹת הִיא הַסִּפְרָה הַיְּמָנִית.",
+        "speechText": "סִפְרַת הַמֵּאוֹת הִיא הַסִּפְרָה הַשְּׂמָאלִית, וְסִפְרַת הָאֲחָדוֹת הִיא הַסִּפְרָה הַיְּמָנִית."
+      },
+      "explanation": {
+        "id": "q12-success",
+        "displayText": "בַּמִּסְפָּר 623 יֵשׁ 6 מֵאוֹת, 2 עֲשָׂרוֹת וְ־3 אֲחָדוֹת. לָכֵן 623 הִיא הַתְּשׁוּבָה הַנְּכוֹנָה!",
+        "speechText": "כָּל הַכָּבוֹד! בַּמִּסְפָּר שֵׁשׁ מֵאוֹת עֶשְׂרִים וְשָׁלוֹשׁ יֵשׁ שֵׁשׁ מֵאוֹת וְשָׁלוֹשׁ אֲחָדוֹת."
+      },
+      "visual": null
+    },
+    {
+      "id": "q13",
+      "fact": "5 מאות 0 עשרות 8 אחדות",
+      "category": "בְּנִיַּת מִסְפָּר מֵרְמָזִים • מִבְנֶה הַמִּסְפָּר",
+      "question": {
+        "id": "q13-question",
+        "displayText": "לִי יֵשׁ 5 מֵאוֹת, 0 עֲשָׂרוֹת וְ־8 אֲחָדוֹת. מִי אֲנִי?",
+        "speechText": "שְׁאֵלָה 13. לִי יֵשׁ חָמֵשׁ מֵאוֹת, אֶפֶס עֲשָׂרוֹת וּשְׁמוֹנֶה אֲחָדוֹת. מִי אֲנִי?"
+      },
+      "options": [
+        { "label": "508", "value": "508", "isLtr": true },
+        { "label": "580", "value": "580", "isLtr": true },
+        { "label": "805", "value": "805", "isLtr": true },
+        { "label": "58", "value": "58", "isLtr": true }
+      ],
+      "correct": "508",
+      "hint": {
+        "id": "q13-hint",
+        "displayText": "כִּתְבוּ אֶת הַסְּפָרוֹת לְפִי הַסֵּדֶר: מֵאוֹת, עֲשָׂרוֹת, אֲחָדוֹת. אַל תִּשְׁכְּחוּ אֶת הָאֶפֶס.",
+        "speechText": "כִּתְבוּ אֶת הַסְּפָרוֹת לְפִי הַסֵּדֶר: מֵאוֹת, עֲשָׂרוֹת, אֲחָדוֹת. אַל תִּשְׁכְּחוּ אֶת הָאֶפֶס."
+      },
+      "explanation": {
+        "id": "q13-success",
+        "displayText": "5 מֵאוֹת וְ־0 עֲשָׂרוֹת וְ־8 אֲחָדוֹת הֵן 508.",
+        "speechText": "כָּל הַכָּבוֹד! חָמֵשׁ מֵאוֹת, אֶפֶס עֲשָׂרוֹת וּשְׁמוֹנֶה אֲחָדוֹת הֵן חָמֵשׁ מֵאוֹת וּשְׁמוֹנֶה."
+      },
+      "visual": null
+    },
+    {
+      "id": "q14",
+      "fact": "300 + 40 + 9",
+      "category": "פֵּרוּק וְהַרְכָּבָה • מִבְנֶה עֶשְׂרוֹנִי",
+      "question": {
+        "id": "q14-question",
+        "displayText": "אֵיזֶה מִסְפָּר מִתְקַבֵּל מִן הַתַּרְגִּיל: <span class='ltr-math text-sky-700 font-black'>300 + 40 + 9 = ___</span>?",
+        "speechText": "שְׁאֵלָה 14. אֵיזֶה מִסְפָּר מִתְקַבֵּל מִן הַתַּרְגִּיל: שְׁלוֹשׁ מֵאוֹת וְעוֹד אַרְבָּעִים וְעוֹד תֵּשַׁע?"
+      },
+      "options": [
+        { "label": "349", "value": "349", "isLtr": true },
+        { "label": "394", "value": "394", "isLtr": true },
+        { "label": "439", "value": "439", "isLtr": true },
+        { "label": "943", "value": "943", "isLtr": true }
+      ],
+      "correct": "349",
+      "hint": {
+        "id": "q14-hint",
+        "displayText": "חַבְּרוּ מֵאוֹת, עֲשָׂרוֹת וַאֲחָדוֹת לְפִי הַמְּקוֹמוֹת שֶׁלָּהֶם.",
+        "speechText": "חַבְּרוּ מֵאוֹת, עֲשָׂרוֹת וַאֲחָדוֹת לְפִי הַמְּקוֹמוֹת שֶׁלָּהֶם."
+      },
+      "explanation": {
+        "id": "q14-success",
+        "displayText": "כְּשֶׁמְּחַבְּרִים 3 מֵאוֹת, 4 עֲשָׂרוֹת וְ־9 אֲחָדוֹת מְקַבְּלִים 349.",
+        "speechText": "כָּל הַכָּבוֹד! שְׁלוֹשׁ מֵאוֹת וְעוֹד אַרְבָּעִים וְעוֹד תֵּשַׁע שָׁוֶה שְׁלוֹשׁ מֵאוֹת אַרְבָּעִים וְתֵשַׁע."
+      },
+      "visual": null
+    },
+    {
+      "id": "q15",
+      "fact": "2 מאות 3 עשרות 5 אחדות",
+      "category": "טַבְלַת הַמִּבְנֶה הָעֶשְׂרוֹנִי • אֲחָדוֹת, עֲשָׂרוֹת, מֵאוֹת",
+      "question": {
+        "id": "q15-question",
+        "displayText": "הִתְבּוֹנְנוּ בַּכַּרְטִיסִים וּבַטַּבְלָה. מָה הַמִּסְפָּר הַמַּתְאִים?",
+        "speechText": "שְׁאֵלָה 15. הִתְבּוֹנְנוּ בַּכַּרְטִיסִים וּבַטַּבְלָה: שְׁתֵּי מֵאוֹת, שָׁלוֹשׁ עֲשָׂרוֹת וְחָמֵשׁ אֲחָדוֹת. מָה הַמִּסְפָּר הַמַּתְאִים?"
+      },
+      "options": [
+        { "label": "235", "value": "235", "isLtr": true },
+        { "label": "253", "value": "253", "isLtr": true },
+        { "label": "325", "value": "325", "isLtr": true },
+        { "label": "532", "value": "532", "isLtr": true }
+      ],
+      "correct": "235",
+      "hint": {
+        "id": "q15-hint",
+        "displayText": "סִפְרוּ אֶת כַּרְטִיסֵי הַמֵּאוֹת, הָעֲשָׂרוֹת וְהָאֲחָדוֹת, וְכִתְבוּ אוֹתָם לְפִי הַסֵּדֶר.",
+        "speechText": "סִפְרוּ אֶת כַּרְטִיסֵי הַמֵּאוֹת, הָעֲשָׂרוֹת וְהָאֲחָדוֹת, וְכִתְבוּ אוֹתָם לְפִי הַסֵּדֶר."
+      },
+      "explanation": {
+        "id": "q15-success",
+        "displayText": "יֵשׁ 2 מֵאוֹת, 3 עֲשָׂרוֹת וְ־5 אֲחָדוֹת, לָכֵן הַמִּסְפָּר הוּא 235.",
+        "speechText": "כָּל הַכָּבוֹד! שְׁתֵּי מֵאוֹת, שָׁלוֹשׁ עֲשָׂרוֹת וְחָמֵשׁ אֲחָדוֹת הֵן מָאתַיִם שְׁלוֹשִׁים וְחָמֵשׁ."
+      },
+      "visual": "<div class=\"w-full flex flex-col items-center gap-3\"><div class=\"flex flex-wrap justify-center gap-2\"><div class=\"flex gap-1.5 bg-orange-50 p-2 rounded-xl border border-orange-200\"><span class=\"px-2 py-1 rounded bg-orange-400 text-white font-black text-xs shadow-sm\">100</span><span class=\"px-2 py-1 rounded bg-orange-400 text-white font-black text-xs shadow-sm\">100</span></div><div class=\"flex gap-1.5 bg-emerald-50 p-2 rounded-xl border border-emerald-200\"><span class=\"px-2 py-1 rounded bg-emerald-500 text-white font-black text-xs shadow-sm\">10</span><span class=\"px-2 py-1 rounded bg-emerald-500 text-white font-black text-xs shadow-sm\">10</span><span class=\"px-2 py-1 rounded bg-emerald-500 text-white font-black text-xs shadow-sm\">10</span></div><div class=\"flex gap-1.5 bg-indigo-50 p-2 rounded-xl border border-indigo-200\"><span class=\"w-6 h-6 rounded bg-indigo-500 text-white font-black text-xs flex items-center justify-center shadow-sm\">1</span><span class=\"w-6 h-6 rounded bg-indigo-500 text-white font-black text-xs flex items-center justify-center shadow-sm\">1</span><span class=\"w-6 h-6 rounded bg-indigo-500 text-white font-black text-xs flex items-center justify-center shadow-sm\">1</span><span class=\"w-6 h-6 rounded bg-indigo-500 text-white font-black text-xs flex items-center justify-center shadow-sm\">1</span><span class=\"w-6 h-6 rounded bg-indigo-500 text-white font-black text-xs flex items-center justify-center shadow-sm\">1</span></div></div><table class=\"w-full max-w-xs border-collapse text-center text-sm font-bold rounded-lg overflow-hidden border border-slate-300\"><tr class=\"bg-slate-200 text-slate-700\"><th class=\"p-1.5 border border-slate-300\">אֲלָפִים</th><th class=\"p-1.5 border border-slate-300\">מֵאוֹת</th><th class=\"p-1.5 border border-slate-300\">עֲשָׂרוֹת</th><th class=\"p-1.5 border border-slate-300\">אֲחָדוֹת</th></tr><tr class=\"bg-white text-lg text-sky-700\"><td class=\"p-2 border border-slate-300 text-slate-300\">0</td><td class=\"p-2 border border-slate-300\">2</td><td class=\"p-2 border border-slate-300\">3</td><td class=\"p-2 border border-slate-300\">5</td></tr></table></div>"
+    },
+    {
+      "id": "q16",
+      "fact": "כמה עשרות ב-240",
+      "category": "עֵרֶךְ הַסִּפְרָה • אֲחָדוֹת, עֲשָׂרוֹת וּמֵאוֹת",
+      "question": {
+        "id": "q16-question",
+        "displayText": "כַּמָּה עֲשָׂרוֹת שְׁלֵמוֹת יֵשׁ בַּמִּסְפָּר <span class='ltr-math text-sky-700 font-black'>240</span>?",
+        "speechText": "שְׁאֵלָה 16. כַּמָּה עֲשָׂרוֹת שְׁלֵמוֹת יֵשׁ בַּמִּסְפָּר מָאתַיִם וְאַרְבָּעִים?"
+      },
+      "options": [
+        { "label": "24", "value": "24", "isLtr": true },
+        { "label": "4", "value": "4", "isLtr": true },
+        { "label": "2", "value": "2", "isLtr": true },
+        { "label": "240", "value": "240", "isLtr": true }
+      ],
+      "correct": "24",
+      "hint": {
+        "id": "q16-hint",
+        "displayText": "בְּכָל 100 יֵשׁ 10 עֲשָׂרוֹת. חַשְּׁבוּ כַּמָּה עֲשָׂרוֹת יֵשׁ בְּ־200, וְהוֹסִיפוּ אֶת הָעֲשָׂרוֹת מִ־40.",
+        "speechText": "בְּכָל מֵאָה יֵשׁ עֶשֶׂר עֲשָׂרוֹת. חַשְּׁבוּ כַּמָּה עֲשָׂרוֹת יֵשׁ בְּמָאתַיִם, וְהוֹסִיפוּ אֶת הָעֲשָׂרוֹת מֵאַרְבָּעִים."
+      },
+      "explanation": {
+        "id": "q16-success",
+        "displayText": "בְּכָל 100 יֵשׁ 10 עֲשָׂרוֹת, לָכֵן בְּ־200 יֵשׁ 20 עֲשָׂרוֹת. וְעוֹד 4 עֲשָׂרוֹת מִ־40 = 24 עֲשָׂרוֹת!",
+        "speechText": "כָּל הַכָּבוֹד! בְּמָאתַיִם יֵשׁ עֶשְׂרִים עֲשָׂרוֹת, וְעוֹד אַרְבַּע עֲשָׂרוֹת מֵאַרְבָּעִים. בְּסַךְ הַכֹּל עֶשְׂרִים וְאַרְבַּע עֲשָׂרוֹת."
+      },
+      "visual": null
+    }
+  ],
+  "quizSummary": {
+    "female": {
+      "intro": {
+        "id": "decimal-summary-intro-girl",
+        "displayText": "סִיַּמְתְּ אֶת הַבּוֹחַן!",
+        "speechText": "סִיַּמְתְּ אֶת הַבּוֹחַן!"
+      },
+      "perfect": {
+        "id": "decimal-summary-perfect-girl",
+        "displayText": "מַדְהִים! אַתְּ אַלּוּפַת הַמִּבְנֶה הָעֶשְׂרוֹנִי!",
+        "speechText": "מַדְהִים! אַתְּ אַלּוּפַת הַמִּבְנֶה הָעֶשְׂרוֹנִי!"
+      },
+      "good": {
+        "id": "decimal-summary-good-girl",
+        "displayText": "אַתְּ שׁוֹלֶטֶת יָפֶה מְאוֹד בַּאֲחָדוֹת, עֲשָׂרוֹת וּמֵאוֹת.",
+        "speechText": "אַתְּ שׁוֹלֶטֶת יָפֶה מְאוֹד בַּאֲחָדוֹת, עֲשָׂרוֹת וּמֵאוֹת."
+      },
+      "retry": {
+        "id": "decimal-summary-retry-girl",
+        "displayText": "כְּדַאי לִתְרַגֵּל עוֹד קְצָת וּלְנַסּוֹת שׁוּב.",
+        "speechText": "כְּדַאי לִתְרַגֵּל עוֹד קְצָת וּלְנַסּוֹת שׁוּב."
+      },
+      "namedPerfect": {
+        "id": "decimal-summary-named-girl",
+        "displayText": "כָּל הַכָּבוֹד! סִיַּמְתְּ אֶת בּוֹחַן הַמִּבְנֶה הָעֶשְׂרוֹנִי!",
+        "speechText": "כָּל הַכָּבוֹד! סִיַּמְתְּ אֶת בּוֹחַן הַמִּבְנֶה הָעֶשְׂרוֹנִי!"
+      }
+    },
+    "male": {
+      "intro": {
+        "id": "decimal-summary-intro-boy",
+        "displayText": "סִיַּמְתָּ אֶת הַבּוֹחַן!",
+        "speechText": "סִיַּמְתָּ אֶת הַבּוֹחַן!"
+      },
+      "perfect": {
+        "id": "decimal-summary-perfect-boy",
+        "displayText": "מַדְהִים! אַתָּה אַלּוּף הַמִּבְנֶה הָעֶשְׂרוֹנִי!",
+        "speechText": "מַדְהִים! אַתָּה אַלּוּף הַמִּבְנֶה הָעֶשְׂרוֹנִי!"
+      },
+      "good": {
+        "id": "decimal-summary-good-boy",
+        "displayText": "אַתָּה שׁוֹלֵט יָפֶה מְאוֹד בַּאֲחָדוֹת, עֲשָׂרוֹת וּמֵאוֹת.",
+        "speechText": "אַתָּה שׁוֹלֵט יָפֶה מְאוֹד בַּאֲחָדוֹת, עֲשָׂרוֹת וּמֵאוֹת."
+      },
+      "retry": {
+        "id": "decimal-summary-retry-boy",
+        "displayText": "כְּדַאי לִתְרַגֵּל עוֹד קְצָת וּלְנַסּוֹת שׁוּב.",
+        "speechText": "כְּדַאי לִתְרַגֵּל עוֹד קְצָת וּלְנַסּוֹת שׁוּב."
+      },
+      "namedPerfect": {
+        "id": "decimal-summary-named-boy",
+        "displayText": "כָּל הַכָּבוֹד! סִיַּמְתָּ אֶת בּוֹחַן הַמִּבְנֶה הָעֶשְׂרוֹנִי!",
+        "speechText": "כָּל הַכָּבוֹד! סִיַּמְתָּ אֶת בּוֹחַן הַמִּבְנֶה הָעֶשְׂרוֹנִי!"
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "לומדים בכיף",
+  "short_name": "לימוד",
+  "lang": "he",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fffbeb",
+  "theme_color": "#f59e0b"
+}

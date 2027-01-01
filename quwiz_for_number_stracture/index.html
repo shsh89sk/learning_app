@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f59e0b">
+  <title>בּוֹחַן הַמִּבְנֶה הָעֶשְׂרוֹנִי</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="text-slate-800 pb-12">
+  <main class="w-full max-w-lg mx-auto px-4 pt-8 space-y-5">
+    <section id="profile-view" class="bg-white rounded-3xl shadow-md border-2 border-amber-200 p-6 space-y-5">
+      <div class="text-center space-y-2">
+        <div class="text-5xl">📐</div>
+        <h1 class="text-3xl font-extrabold text-amber-900">מִי לוֹמֵד אוֹ לוֹמֶדֶת?</h1>
+        <p class="text-slate-600 font-medium">בַּחֲרוּ פְּרוֹפִיל. הַטֵּלֵפוֹן יִזְכֹּר אֶת הַבְּחִירָה.</p>
+      </div>
+      <div id="profile-list" class="grid grid-cols-1 gap-3"></div>
+      <div class="border-t border-amber-100 pt-4 space-y-3">
+        <h2 class="text-lg font-extrabold text-amber-900">הוֹסָפַת שֵׁם חָדָשׁ</h2>
+        <input id="new-name" type="text" maxlength="24" placeholder="הַקְלִידוּ שֵׁם" class="w-full border-2 border-slate-300 rounded-2xl px-4 py-3 text-lg">
+        <div class="grid grid-cols-2 gap-3">
+          <button id="pick-girl" type="button" class="kid-btn bg-pink-50 border-2 border-pink-300 rounded-2xl py-3 font-extrabold text-pink-900">👧🏻 יַלְדָּה</button>
+          <button id="pick-boy" type="button" class="kid-btn bg-sky-50 border-2 border-sky-300 rounded-2xl py-3 font-extrabold text-sky-900">👦🏻 יֶלֶד</button>
+        </div>
+        <p id="add-name-error" class="hidden text-rose-600 font-bold"></p>
+        <button id="save-name" class="kid-btn w-full bg-amber-500 text-white rounded-2xl py-3 font-extrabold">שְׁמִירַת פְּרוֹפִיל</button>
+      </div>
+    </section>
+
+    <section id="home-view" class="hidden space-y-5">
+      <div class="bg-white rounded-3xl shadow-md border-2 border-amber-200 p-5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span id="home-avatar" class="text-4xl"></span>
+          <div>
+            <p class="text-sm font-bold text-slate-500">שָׁלוֹם</p>
+            <h1 id="home-name" class="text-2xl font-extrabold text-amber-900"></h1>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" class="speech-speed-btn kid-btn bg-white text-amber-950 px-3 py-2 rounded-2xl font-extrabold border-2 border-amber-400" title="מְהִירוּת הַקְרָאָה" aria-label="מהירות הקראה">1x</button>
+          <button id="speak-welcome" class="kid-btn bg-amber-200 text-amber-950 px-4 py-2 rounded-2xl font-bold border border-amber-400">🔊</button>
+        </div>
+      </div>
+
+      <a href="lessons/decimal.html" class="kid-btn block bg-white rounded-3xl shadow-md border-2 border-emerald-200 p-5">
+        <div class="flex items-center gap-3">
+          <span class="text-4xl">📐</span>
+          <div class="flex-1">
+            <h2 class="text-xl font-extrabold text-emerald-900">הַמִּבְנֶה הָעֶשְׂרוֹנִי עַד 1,000</h2>
+            <p class="text-sm font-medium text-slate-600">16 שְׁאֵלוֹת עִם רֶמֶז וְנִסָּיוֹן חוֹזֵר</p>
+          </div>
+          <span id="lesson-done-mark" class="done-mark hidden" title="הַנִּסָּיוֹן הֻשְׁלַם" aria-label="הניסיון הושלם">✓</span>
+        </div>
+      </a>
+
+      <button id="open-parent" class="kid-btn w-full bg-slate-100 border-2 border-slate-300 rounded-2xl py-3 font-bold text-slate-700">אֵזוֹר הוֹרִים</button>
+    </section>
+
+    <section id="parent-view" class="hidden bg-white rounded-3xl shadow-md border-2 border-indigo-200 p-5 space-y-4">
+      <h2 class="text-2xl font-extrabold text-indigo-900">אֵזוֹר הוֹרִים</h2>
+      <div id="pin-box" class="space-y-3">
+        <label class="block font-bold text-slate-700">הַקְלִידוּ קוֹד הוֹרִים</label>
+        <input id="pin-input" type="password" inputmode="numeric" maxlength="4" class="w-full border-2 border-slate-300 rounded-2xl px-4 py-3 text-xl tracking-widest">
+        <p id="pin-error" class="hidden text-rose-600 font-bold">קוֹד שָׁגוּי</p>
+        <button id="pin-submit" class="kid-btn w-full bg-indigo-600 text-white rounded-2xl py-3 font-extrabold">כְּנִיסָה</button>
+      </div>
+      <div id="parent-tools" class="hidden space-y-3">
+        <p id="parent-summary" class="bg-indigo-50 rounded-2xl p-4 font-medium text-indigo-950 whitespace-pre-line"></p>
+        <button id="export-json" class="kid-btn w-full bg-emerald-600 text-white rounded-2xl py-3 font-extrabold">הוֹרָדַת JSON</button>
+        <button id="export-csv" class="kid-btn w-full bg-teal-600 text-white rounded-2xl py-3 font-extrabold">הוֹרָדַת CSV</button>
+        <button id="share-progress" class="kid-btn w-full bg-sky-600 text-white rounded-2xl py-3 font-extrabold">שִׁתּוּף / שְׁלִיחָה בְּמֵייל</button>
+        <button id="mail-summary" class="kid-btn w-full bg-amber-500 text-white rounded-2xl py-3 font-extrabold">פְּתִיחַת מֵייל עִם סִכּוּם</button>
+        <p id="mail-status" class="hidden bg-amber-50 border-2 border-amber-200 rounded-2xl p-3 font-bold text-amber-950"></p>
+        <div class="border-t pt-3 space-y-2">
+          <label class="block font-bold text-slate-700">קוֹד הוֹרִים חָדָשׁ</label>
+          <input id="new-pin" type="password" inputmode="numeric" maxlength="4" class="w-full border-2 border-slate-300 rounded-2xl px-4 py-3">
+          <button id="save-pin" class="kid-btn w-full bg-slate-700 text-white rounded-2xl py-3 font-bold">שְׁמִירַת קוֹד</button>
+        </div>
+        <button id="switch-profile" class="kid-btn w-full bg-rose-100 text-rose-800 border-2 border-rose-200 rounded-2xl py-3 font-bold">הַחְלָפַת פְּרוֹפִיל</button>
+      </div>
+      <button id="close-parent" class="kid-btn w-full bg-slate-100 rounded-2xl py-3 font-bold">חֲזָרָה</button>
+    </section>
+  </main>
+
+  <script src="js/profile.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/speech.js"></script>
+  <script>
+    const profileView = document.getElementById("profile-view");
+    const homeView = document.getElementById("home-view");
+    const parentView = document.getElementById("parent-view");
+    let chosenGender = "";
+
+    function show(view) {
+      profileView.classList.add("hidden");
+      homeView.classList.add("hidden");
+      parentView.classList.add("hidden");
+      view.classList.remove("hidden");
+    }
+
+    function renderProfiles() {
+      const list = document.getElementById("profile-list");
+      list.innerHTML = "";
+      LimudProfile.allProfiles().forEach(function (profile) {
+        const btn = document.createElement("button");
+        const girl = profile.gender === "female";
+        btn.className = "kid-btn profile-pick rounded-3xl p-5 flex items-center gap-4 text-right border-2 " +
+          (girl ? "bg-pink-50 border-pink-300" : "bg-sky-50 border-sky-300");
+        btn.setAttribute("data-child", profile.id);
+        btn.innerHTML =
+          '<span class="text-5xl">' + profile.avatar + "</span>" +
+          "<span>" +
+            '<span class="block text-2xl font-extrabold ' + (girl ? "text-pink-900" : "text-sky-900") + '">' + profile.nameNikud + "</span>" +
+            '<span class="block text-sm font-bold ' + (girl ? "text-pink-700" : "text-sky-700") + '">פְּרוֹפִיל שֶׁל ' + profile.name + "</span>" +
+          "</span>";
+        btn.addEventListener("click", function () {
+          LimudSpeech.unlock();
+          LimudProfile.setProfile(profile.id);
+          renderHome();
+        });
+        list.appendChild(btn);
+      });
+    }
+
+    function renderHome() {
+      const profile = LimudProfile.getProfile();
+      if (!profile) {
+        renderProfiles();
+        show(profileView);
+        return;
+      }
+      LimudSpeech.resetRate();
+      document.getElementById("home-avatar").textContent = profile.avatar;
+      document.getElementById("home-name").textContent = profile.nameNikud;
+      const doneMark = document.getElementById("lesson-done-mark");
+      if (LimudProgress.hasFinishedQuiz(profile.id, "decimal-structure")) {
+        doneMark.classList.remove("hidden");
+      } else {
+        doneMark.classList.add("hidden");
+      }
+      show(homeView);
+    }
+
+    function downloadFile(filename, content, type) {
+      const blob = new Blob([content], { type: type });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+      return blob;
+    }
+
+    function stamp() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function mailSubject(profile) {
+      return "תרגול מבנה עשרוני — " + profile.name + " — " + stamp();
+    }
+
+    function gmailComposeUrl(subject, body) {
+      return "https://mail.google.com/mail/?view=cm&fs=1&su=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body);
+    }
+
+    function setMailStatus(text) {
+      const box = document.getElementById("mail-status");
+      box.textContent = text;
+      box.classList.remove("hidden");
+    }
+
+    function openMail(subject, body) {
+      const gmail = gmailComposeUrl(subject, body);
+      const opened = window.open(gmail, "_blank");
+      if (!opened) {
+        window.location.href = gmail;
+        return false;
+      }
+      return true;
+    }
+
+    function markGender(gender) {
+      chosenGender = gender;
+      document.getElementById("pick-girl").classList.toggle("ring-4", gender === "female");
+      document.getElementById("pick-girl").classList.toggle("ring-pink-300", gender === "female");
+      document.getElementById("pick-boy").classList.toggle("ring-4", gender === "male");
+      document.getElementById("pick-boy").classList.toggle("ring-sky-300", gender === "male");
+    }
+
+    document.getElementById("pick-girl").addEventListener("click", function () { markGender("female"); });
+    document.getElementById("pick-boy").addEventListener("click", function () { markGender("male"); });
+
+    document.getElementById("save-name").addEventListener("click", function () {
+      const error = document.getElementById("add-name-error");
+      error.classList.add("hidden");
+      try {
+        LimudSpeech.unlock();
+        const profile = LimudProfile.addCustomProfile(document.getElementById("new-name").value, chosenGender);
+        LimudProfile.setProfile(profile.id);
+        document.getElementById("new-name").value = "";
+        chosenGender = "";
+        renderHome();
+      } catch (err) {
+        error.textContent = "צָרִיךְ לְהַקְלִיד שֵׁם וְלִבְחֹר יַלְדָּה אוֹ יֶלֶד";
+        error.classList.remove("hidden");
+      }
+    });
+
+    document.getElementById("speak-welcome").addEventListener("click", function () {
+      const profile = LimudProfile.getProfile();
+      if (!profile) return;
+      LimudSpeech.unlock();
+      const line = LimudProfile.welcomeLine(profile);
+      LimudSpeech.speak(line.id, line.text);
+    });
+
+    document.getElementById("open-parent").addEventListener("click", function () {
+      document.getElementById("pin-box").classList.remove("hidden");
+      document.getElementById("parent-tools").classList.add("hidden");
+      document.getElementById("pin-error").classList.add("hidden");
+      document.getElementById("pin-input").value = "";
+      show(parentView);
+    });
+
+    document.getElementById("close-parent").addEventListener("click", renderHome);
+
+    document.getElementById("pin-submit").addEventListener("click", function () {
+      if (!LimudProfile.checkPin(document.getElementById("pin-input").value)) {
+        document.getElementById("pin-error").classList.remove("hidden");
+        return;
+      }
+      const profile = LimudProfile.getProfile();
+      document.getElementById("pin-box").classList.add("hidden");
+      document.getElementById("parent-tools").classList.remove("hidden");
+      document.getElementById("parent-summary").textContent = LimudProgress.mailSummary(profile);
+    });
+
+    document.getElementById("export-json").addEventListener("click", function () {
+      const profile = LimudProfile.getProfile();
+      const payload = LimudProgress.exportPayload(profile);
+      downloadFile("progress-" + profile.id + "-" + stamp() + ".json", JSON.stringify(payload, null, 2), "application/json");
+    });
+
+    document.getElementById("export-csv").addEventListener("click", function () {
+      const profile = LimudProfile.getProfile();
+      downloadFile("progress-" + profile.id + "-" + stamp() + ".csv", LimudProgress.toCsv(profile), "text/csv");
+    });
+
+    document.getElementById("share-progress").addEventListener("click", async function () {
+      const profile = LimudProfile.getProfile();
+      const jsonName = "progress-" + profile.id + "-" + stamp() + ".json";
+      const csvName = "progress-" + profile.id + "-" + stamp() + ".csv";
+      const jsonText = JSON.stringify(LimudProgress.exportPayload(profile), null, 2);
+      const csvText = LimudProgress.toCsv(profile);
+      const jsonBlob = new Blob([jsonText], { type: "application/json" });
+      const csvBlob = new Blob([csvText], { type: "text/csv" });
+      const files = [
+        new File([jsonBlob], jsonName, { type: "application/json" }),
+        new File([csvBlob], csvName, { type: "text/csv" })
+      ];
+      const summary = LimudProgress.mailSummary(profile);
+      const subject = mailSubject(profile);
+
+      if (navigator.canShare && navigator.share && navigator.canShare({ files: files })) {
+        try {
+          await navigator.share({ title: subject, text: summary, files: files });
+          setMailStatus("נפתח חלון שיתוף. בחרו Gmail או מייל.");
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") {
+            setMailStatus("השיתוף בוטל.");
+            return;
+          }
+        }
+      }
+
+      downloadFile(jsonName, jsonText, "application/json");
+      downloadFile(csvName, csvText, "text/csv");
+      const body = summary + "\n\nהקבצים ירדו למחשב או לטלפון. צרפו את קובץ ה-JSON או ה-CSV למייל.";
+      openMail(subject, body);
+      setMailStatus("הקבצים ירדו, ונפתח Gmail. צרפו את הקבצים למייל ואז שלחו.");
+    });
+
+    document.getElementById("mail-summary").addEventListener("click", function () {
+      const profile = LimudProfile.getProfile();
+      const subject = mailSubject(profile);
+      const body = LimudProgress.mailSummary(profile);
+      openMail(subject, body);
+      setMailStatus("נפתח Gmail עם סיכום התרגול. בחרו נמען ולחצו שליחה.");
+    });
+
+    document.getElementById("save-pin").addEventListener("click", function () {
+      try {
+        LimudProfile.setPin(document.getElementById("new-pin").value);
+        alert("הקוד נשמר");
+      } catch (err) {
+        alert("הקוד צריך להיות 4 ספרות");
+      }
+    });
+
+    document.getElementById("switch-profile").addEventListener("click", function () {
+      LimudProfile.clearProfile();
+      renderProfiles();
+      show(profileView);
+    });
+
+    document.body.addEventListener("click", function unlockOnce() {
+      LimudSpeech.unlock();
+      document.body.removeEventListener("click", unlockOnce);
+    }, { once: true });
+
+    LimudSpeech.bindSpeedUi();
+    LimudSpeech.loadManifest("").then(renderHome);
+  </script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "בוחן מבנה עשרוני",
+  "short_name": "מבנה עשרוני",
+  "lang": "he",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fffbeb",
+  "theme_color": "#f59e0b"
+}

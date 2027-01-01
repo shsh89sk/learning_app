@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>לוֹמְדִים חִלּוּק בִּקְבוּצוֹת שָׁווֹת</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Rubik (ברור ומצוין לניקוד עברי) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Canvas Confetti לחגיגת הצלחה -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    /* עיצוב בסיסי וגופן */
+    body {
+      font-family: 'Rubik', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 40%, #e0f2fe 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* אנימציות עדינות לכניסת פריטים */
+    @keyframes popIn {
+      0% { transform: scale(0.3) translateY(-20px); opacity: 0; }
+      70% { transform: scale(1.15) translateY(0); opacity: 1; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .animate-pop-in {
+      animation: popIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes pulseBorder {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4); }
+      50% { box-shadow: 0 0 0 10px rgba(245, 158, 11, 0); }
+    }
+
+    .highlight-group {
+      border-color: #f59e0b !important;
+      background-color: #fffbeb !important;
+      animation: pulseBorder 1.5s infinite;
+      transform: scale(1.03);
+    }
+
+    /* אפקט כפתור לחיץ ונעים לילדים */
+    .kid-btn {
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
+    }
+    .kid-btn:active:not(:disabled) {
+      transform: translateY(3px) scale(0.98);
+    }
+    .kid-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* עיצוב קערה/סלסילה */
+    .group-basket {
+      transition: all 0.3s ease;
+      min-height: 115px;
+    }
+
+    /* התאמה למספרים בתרגילים */
+    .math-ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    /* אנימציית סקוויש קופצנית ורכה */
+    @keyframes squishBounce {
+      0% { transform: scale(1, 1); }
+      30% { transform: scale(1.25, 0.72); }
+      50% { transform: scale(0.85, 1.18); }
+      70% { transform: scale(1.08, 0.92); }
+      100% { transform: scale(1, 1); }
+    }
+
+    .squishy-item {
+      cursor: grab;
+      user-select: none;
+      touch-action: manipulation;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease, box-shadow 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      border: 2px solid #fbcfe8;
+      border-radius: 1.15rem;
+      box-shadow: 0 4px 0 #f9a8d4, 0 6px 12px rgba(244, 114, 182, 0.15);
+    }
+    .squishy-item:hover {
+      transform: scale(1.12, 0.92);
+      filter: brightness(1.03);
+    }
+    .squishy-item:active {
+      cursor: grabbing;
+      transform: scale(1.2, 0.78);
+    }
+    .squishy-selected {
+      border-color: #ec4899 !important;
+      background-color: #fdf2f8 !important;
+      box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.35), 0 4px 0 #ec4899 !important;
+      transform: scale(1.15) !important;
+    }
+    .squishy-dropped {
+      animation: squishBounce 0.55s ease;
+    }
+
+    .girl-drop-zone {
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .girl-drop-over {
+      border-color: #ec4899 !important;
+      background-color: #fdf2f8 !important;
+      transform: scale(1.04);
+      box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.2);
+    }
+    .girl-clickable {
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="text-slate-800 pb-12">
+
+  <!-- כותרת עליונה וניווט בין שני המצבים -->
+  <header class="w-full max-w-5xl mx-auto px-4 pt-6 pb-4">
+    <div class="bg-white/90 backdrop-blur-md rounded-3xl shadow-md border-2 border-amber-200 p-4 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3 text-center sm:text-right">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-300 to-orange-400 flex items-center justify-center text-3xl shadow-inner shrink-0">
+          🧺
+        </div>
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-amber-900 leading-tight">
+            חִלּוּק בִּקְבוּצוֹת שָׁווֹת
+          </h1>
+          <p class="text-sm sm:text-base text-slate-600 font-medium mt-0.5">
+            לוֹמְדִים וּמִתְאַמְּנִים בְּקַלּוּת וּבְכֵיף!
+          </p>
+        </div>
+      </div>
+
+      <!-- כפתורי בחירת מצב (רק מצב 1 ומצב 3) -->
+      <nav class="flex items-center gap-2 sm:gap-3 w-full sm:w-auto justify-center" aria-label="ניווט במצבי האפליקציה">
+        <button id="tab-learn" onclick="switchMode('learn')" class="kid-btn flex-1 sm:flex-none px-5 py-3 rounded-2xl font-bold text-base sm:text-lg border-2 shadow-sm flex items-center justify-center gap-2">
+          <span>📚</span>
+          <span>לָמְדִים</span>
+        </button>
+        <button id="tab-quiz" onclick="switchMode('quiz')" class="kid-btn flex-1 sm:flex-none px-5 py-3 rounded-2xl font-bold text-base sm:text-lg border-2 shadow-sm flex items-center justify-center gap-2">
+          <span>🎯</span>
+          <span>מִתְאַמְּנִים</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="w-full max-w-5xl mx-auto px-4 space-y-6">
+
+    <!-- ==========================================
+         מצב 1: לָמְדִים (הדגמה אינטראקטיבית)
+         ========================================== -->
+    <section id="mode-learn" class="space-y-6">
+
+      <!-- כרטיס בחירת דוגמה והסבר -->
+      <div class="bg-white rounded-3xl shadow-md border-2 border-sky-200 p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <h2 class="text-xl sm:text-2xl font-extrabold text-sky-900">
+            בַּחֲרוּ דֻּגְמָה לַהַדְגָּמָה:
+          </h2>
+
+          <!-- כפתורי בחירת הדוגמה -->
+          <div class="flex flex-wrap gap-2">
+            <button onclick="selectExample(0)" id="ex-btn-0" class="kid-btn px-4 py-2 rounded-2xl text-sm sm:text-base font-bold border-2">
+              🍎 12 תַּפּוּחִים לְ-3 סַלְסִילוֹת
+            </button>
+            <button onclick="selectExample(1)" id="ex-btn-1" class="kid-btn px-4 py-2 rounded-2xl text-sm sm:text-base font-bold border-2">
+              🍪 15 עוּגִיּוֹת לְ-5 צַלָּחוֹת
+            </button>
+            <button onclick="selectExample(2)" id="ex-btn-2" class="kid-btn px-4 py-2 rounded-2xl text-sm sm:text-base font-bold border-2">
+              🍬 24 סֻכָּרִיּוֹת לְ-4 קְעָרוֹת
+            </button>
+          </div>
+        </div>
+
+        <!-- באנר ההסבר של הדוגמה הנוכחית -->
+        <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <p id="learn-story-text" class="text-lg sm:text-xl font-bold text-amber-950 text-center sm:text-right leading-relaxed"></p>
+          <button onclick="speakCurrentLearnStory()" class="kid-btn shrink-0 bg-amber-200 hover:bg-amber-300 text-amber-950 px-4 py-2 rounded-2xl font-bold text-base flex items-center gap-2 border border-amber-400">
+            <span>🔊</span>
+            <span>הַקְרֵא לִי</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- אזור הערימה שטרם חולקה -->
+      <div class="bg-white rounded-3xl shadow-md border-2 border-emerald-200 p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 mb-4">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">✨</span>
+            <h3 class="text-lg sm:text-xl font-bold text-emerald-900">
+              פְּרִיטִים שֶׁנִּשְׁאֲרוּ לְחַלֵּק:
+              <span id="remaining-count" class="inline-block bg-emerald-100 text-emerald-800 px-3 py-0.5 rounded-xl mr-1">12</span>
+            </h3>
+          </div>
+          <div class="text-sm sm:text-base font-semibold text-slate-500">
+            סֶבֶב נוֹכְחִי: <span id="round-count" class="text-amber-600 font-bold">0</span>
+          </div>
+        </div>
+
+        <!-- תצוגת הפריטים בערימה -->
+        <div id="source-pool" class="min-h-[84px] bg-emerald-50/70 rounded-2xl border-2 border-dashed border-emerald-300 p-4 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+          <!-- מוזן דינמית ב-JS -->
+        </div>
+
+        <!-- כפתורי פעולה: חלוקה ואיפוס -->
+        <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
+          <button id="deal-btn" onclick="dealOneRound()" class="kid-btn bg-gradient-to-b from-amber-400 to-orange-500 hover:from-amber-500 hover:to-orange-600 text-white px-7 py-4 rounded-2xl font-extrabold text-lg sm:text-xl shadow-lg border-b-4 border-orange-700 flex items-center gap-2">
+            <span>👇</span>
+            <span>חַלֵּק פָּרִיט אֶחָד לְכָל קְבוּצָה</span>
+          </button>
+          <button onclick="resetLearn()" class="kid-btn bg-slate-100 hover:bg-slate-200 text-slate-700 px-5 py-4 rounded-2xl font-bold text-lg border-2 border-slate-300 flex items-center gap-2">
+            <span>🔄</span>
+            <span>אִפּוּס</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- אזור הקבוצות (סלסילות / צלחות / קערות) -->
+      <div class="bg-white rounded-3xl shadow-md border-2 border-violet-200 p-5 sm:p-6">
+        <h3 class="text-lg sm:text-xl font-bold text-violet-900 mb-4 text-center sm:text-right">
+          הַקְּבוּצוֹת הַשָּׁווֹת שֶׁלָּנוּ:
+        </h3>
+        <div id="learn-groups-container" class="grid gap-4 justify-items-center">
+          <!-- מוזן דינמית ב-JS -->
+        </div>
+      </div>
+
+      <!-- תיבת תוצאה סופית (נחשפת בסיום החלוקה) -->
+      <div id="learn-result-box" class="hidden bg-gradient-to-r from-emerald-50 to-teal-50 rounded-3xl shadow-md border-4 border-emerald-400 p-6 text-center space-y-3 animate-pop-in">
+        <div class="text-4xl">🎉</div>
+        <h3 class="text-2xl sm:text-3xl font-extrabold text-emerald-800">
+          כָּל הַכָּבוֹד! חִלַּקְנוּ הַכֹּל שָׁוֶה בְּשָׁוֶה!
+        </h3>
+        <div id="learn-equation" class="text-4xl sm:text-5xl font-black text-emerald-900 py-2 math-ltr tracking-wider"></div>
+        <p id="learn-summary-sentence" class="text-lg sm:text-xl font-bold text-teal-900"></p>
+        <div class="pt-2">
+          <button onclick="speakCurrentLearnResult()" class="kid-btn bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 rounded-2xl font-bold text-base inline-flex items-center gap-2 shadow">
+            <span>🔊</span>
+            <span>הַקְרֵא אֶת הַתּוֹצָאָה</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         מצב 3: מִתְאַמְּנִים (חידון קצר - 6 שאלות)
+         ========================================== -->
+    <section id="mode-quiz" class="hidden space-y-6">
+
+      <!-- כרטיס החידון הראשי -->
+      <div id="quiz-active-view" class="bg-white rounded-3xl shadow-md border-2 border-indigo-200 p-5 sm:p-8 space-y-6">
+        <!-- פס התקדמות -->
+        <div class="flex items-center justify-between gap-4">
+          <div class="text-base sm:text-lg font-bold text-indigo-900">
+            שְׁאֵלָה <span id="quiz-progress-text">1 מִתּוֹךְ 6</span>
+          </div>
+          <div class="flex-1 max-w-xs h-4 bg-indigo-100 rounded-full overflow-hidden border border-indigo-200">
+            <div id="quiz-progress-bar" class="h-full bg-gradient-to-l from-indigo-500 to-sky-400 transition-all duration-500" style="width: 16.67%;"></div>
+          </div>
+          <div class="text-base sm:text-lg font-bold text-amber-600 flex items-center gap-1">
+            <span>⭐</span>
+            <span id="quiz-score-text">0</span>
+          </div>
+        </div>
+
+        <!-- השאלה וכפתור ההקראה -->
+        <div class="bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="text-center sm:text-right space-y-1">
+            <h2 id="quiz-question-text" class="text-xl sm:text-2xl font-extrabold text-indigo-950 leading-relaxed"></h2>
+            <p id="quiz-equation-hint" class="text-2xl sm:text-3xl font-black text-indigo-700 math-ltr"></p>
+          </div>
+          <button onclick="speakCurrentQuizQuestion()" class="kid-btn shrink-0 bg-indigo-200 hover:bg-indigo-300 text-indigo-950 px-4 py-2.5 rounded-2xl font-bold text-base flex items-center gap-2 border border-indigo-400">
+            <span>🔊</span>
+            <span>הַקְרֵא לִי</span>
+          </button>
+        </div>
+
+        <!-- המחשה ויזואלית של השאלה -->
+        <div class="bg-slate-50 rounded-2xl border-2 border-slate-200 p-4 sm:p-5 space-y-3">
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-2">
+            <p id="quiz-visual-label" class="text-center sm:text-right text-sm sm:text-base font-bold text-slate-600"></p>
+            <button id="quiz-reset-drag-btn" onclick="resetQuizDrag()" class="kid-btn bg-white hover:bg-pink-50 text-pink-700 border-2 border-pink-200 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5">
+              <span>🔄</span>
+              <span>הַחְזֵר סְקְווִישִׁים לָעֲרֵמָה</span>
+            </button>
+          </div>
+          <div id="quiz-visual-area" class="space-y-4">
+            <!-- קבוצות ומחושב דינמית ב-JS -->
+          </div>
+        </div>
+
+        <!-- אפשרויות תשובה -->
+        <div id="quiz-options-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+          <!-- כפתורי תשובה מוזנים דינמית -->
+        </div>
+
+        <!-- תיבת פידבק (חיובי / רמז) -->
+        <div id="quiz-feedback-box" class="hidden rounded-2xl p-4 sm:p-5 border-2 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div class="flex items-center gap-3 text-center sm:text-right">
+            <span id="quiz-feedback-icon" class="text-3xl"></span>
+            <p id="quiz-feedback-text" class="text-lg sm:text-xl font-bold"></p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="speakLastFeedback()" class="kid-btn bg-white/80 hover:bg-white px-3 py-2 rounded-xl font-bold text-sm border flex items-center gap-1">
+              <span>🔊</span>
+              <span>הַקְרֵא</span>
+            </button>
+            <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden kid-btn bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 rounded-xl font-bold text-base shadow">
+              לַשְּׁאֵלָה הַבָּאָה ⬅️
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- מסך סיכום בסיום החידון -->
+      <div id="quiz-summary-view" class="hidden bg-white rounded-3xl shadow-lg border-4 border-amber-300 p-8 text-center space-y-5 animate-pop-in">
+        <div class="text-6xl">🏆</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-amber-900">
+          סִיַּמְתָּ אֶת הַחִידוֹן!
+        </h2>
+        <p id="quiz-summary-score" class="text-2xl font-bold text-indigo-800"></p>
+        <p id="quiz-summary-msg" class="text-lg sm:text-xl font-medium text-slate-700 max-w-md mx-auto"></p>
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-3">
+          <button onclick="speakQuizSummary()" class="kid-btn bg-sky-100 hover:bg-sky-200 text-sky-900 px-5 py-3 rounded-2xl font-bold text-lg border-2 border-sky-300 flex items-center gap-2">
+            <span>🔊</span>
+            <span>הַקְרֵא לִי</span>
+          </button>
+          <button onclick="startQuiz()" class="kid-btn bg-gradient-to-b from-amber-400 to-orange-500 hover:from-amber-500 hover:to-orange-600 text-white px-7 py-3 rounded-2xl font-extrabold text-lg shadow-lg border-b-4 border-orange-700 flex items-center gap-2">
+            <span>🔄</span>
+            <span>שַׂחֵק שׁוּב</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* ==========================================
+       מנגנון הקראה קולית משופר (Web Speech API - he-IL)
+       מסיר ניקוד, מתרגם סימני מתמטיקה ומילים לדיבור טבעי,
+       ובוחר את הקול העברי האיכותי ביותר הזמין בדפדפן
+       ========================================== */
+    let bestHebrewVoice = null;
+
+    /**
+     * בוחר את הקול העברי הטוב ביותר מרשימת הקולות של הדפדפן.
+     * נותן עדיפות לקולות איכותיים כמו Google, Microsoft, Apple, Carmit, Hila או Avri.
+     */
+    function pickBestHebrewVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (!voices.length) return null;
+
+      // סינון קולות בעברית
+      const hebrewVoices = voices.filter(v => {
+        const lang = (v.lang || '').toLowerCase();
+        const name = (v.name || '').toLowerCase();
+        return lang.startsWith('he') || lang.includes('he-il') || name.includes('hebrew') || name.includes('carmit') || name.includes('hila') || name.includes('avri');
+      });
+
+      if (!hebrewVoices.length) return null;
+
+      // סדר עדיפויות לשמות קולות איכותיים / טבעיים
+      const preferredKeywords = ['neural', 'google', 'hila', 'avri', 'carmit', 'microsoft', 'apple', 'natural'];
+      for (const kw of preferredKeywords) {
+        const match = hebrewVoices.find(v => (v.name || '').toLowerCase().includes(kw));
+        if (match) return match;
+      }
+
+      // העדפת קול he-IL מפורש או הראשון שנמצא
+      return hebrewVoices.find(v => (v.lang || '').toLowerCase() === 'he-il') || hebrewVoices[0];
+    }
+
+    /**
+     * מעדכן את הקול העברי השמור כאשר רשימת הקולות נטענת באופן אסינכרוני.
+     */
+    function updateHebrewVoice() {
+      bestHebrewVoice = pickBestHebrewVoice();
+    }
+
+    // טעינה מוקדמת וטיפול בטעינה אסינכרונית של הקולות
+    if ('speechSynthesis' in window) {
+      updateHebrewVoice();
+      if (typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
+        window.speechSynthesis.onvoiceschanged = updateHebrewVoice;
+      }
+      // ניסיון נוסף לאחר השהיה קצרה עבור דפדפנים שמאחרים בטעינת הקולות
+      setTimeout(updateHebrewVoice, 400);
+    }
+
+    /**
+     * מכין טקסט להקראה טבעית בעברית:
+     * 1. מסיר ניקוד וטעמים (שמבלבלים את מנועי הדיבור).
+     * 2. מחליף סימני מתמטיקה וביטויים נפוצים בכתיב מלא/טבעי.
+     */
+    function normalizeHebrewForSpeech(text) {
+      if (!text) return '';
+
+      // 1. הסרת כל סימני הניקוד והטעמים (\u0591 עד \u05C7)
+      let clean = text.replace(/[\u0591-\u05C7]/g, '');
+
+      // 2. החלפת אימוג'ים/סמלים מיוחדים שעלולים להיקרא בצורה מוזרה
+      clean = clean
+        .replace(/[÷:]/g, ' חלק ל ')
+        .replace(/=/g, ' שווה ')
+        .replace(/×/g, ' כפול ')
+        .replace(/\+/g, ' ועוד ')
+        .replace(/ל-(\d+)/g, 'ל $1')
+        .replace(/ב-(\d+)/g, 'ב $1')
+        .replace(/ה-\s*/g, 'ה')
+        .replace(/ש"ח|ש״ח/g, 'שקלים')
+        .replace(/!/g, '. ')
+        .replace(/[•|–—]/g, ' ');
+
+      // 3. תיקוני כתיב מלא / הגייה נפוצים לדיבור חלק יותר
+      const wordFixes = [
+        ['דגמה', 'דוגמה'],
+        ['חלק', 'חלק'],
+        ['משל', 'משל'],
+        ['שווה', 'שווה'],
+        ['סבב', 'סבב'],
+        ['עגיות', 'עוגיות'],
+        ['סכריות', 'סוכריות'],
+        ['מדי', 'מדי'],
+        ['הכבוד', 'הכבוד'],
+        ['כל הכבוד', 'כל הכבוד']
+      ];
+      for (const [from, to] of wordFixes) {
+        if (from !== to) {
+          clean = clean.replace(new RegExp(from, 'g'), to);
+        }
+      }
+
+      // ניקוי רווחים כפולים
+      return clean.replace(/\s+/g, ' ').trim();
+    }
+
+    function speakText(text, onEndCallback = null) {
+      if (!('speechSynthesis' in window)) {
+        if (onEndCallback) onEndCallback();
+        return;
+      }
+      // עצירת הקראה קודמת כדי שלא יתנגשו
+      window.speechSynthesis.cancel();
+
+      const spokenText = normalizeHebrewForSpeech(text);
+      if (!spokenText) {
+        if (onEndCallback) onEndCallback();
+        return;
+      }
+
+      const utterance = new SpeechSynthesisUtterance(spokenText);
+      utterance.lang = 'he-IL';
+      utterance.rate = 0.85; // קצב איטי וברור לילדים
+      utterance.pitch = 1.05;
+
+      // רענון בחירת הקול במידה וטרם נמצא בטעינה הראשונית
+      if (!bestHebrewVoice) {
+        bestHebrewVoice = pickBestHebrewVoice();
+      }
+      if (bestHebrewVoice) {
+        utterance.voice = bestHebrewVoice;
+      }
+
+      if (onEndCallback) {
+        utterance.onend = onEndCallback;
+      }
+      window.speechSynthesis.speak(utterance);
+    }
+
+    /* ==========================================
+       ניהול מצבי האפליקציה (רק מצב 1 ומצב 3)
+       ========================================== */
+    let currentMode = 'learn';
+
+    function switchMode(mode) {
+      currentMode = mode;
+      window.speechSynthesis.cancel();
+
+      const learnSection = document.getElementById('mode-learn');
+      const quizSection = document.getElementById('mode-quiz');
+      const tabLearn = document.getElementById('tab-learn');
+      const tabQuiz = document.getElementById('tab-quiz');
+
+      if (mode === 'learn') {
+        learnSection.classList.remove('hidden');
+        quizSection.classList.add('hidden');
+        tabLearn.className = "kid-btn flex-1 sm:flex-none px-5 py-3 rounded-2xl font-bold text-base sm:text-lg border-2 shadow-sm flex items-center justify-center gap-2 bg-amber-400 border-amber-600 text-amber-950";
+        tabQuiz.className = "kid-btn flex-1 sm:flex-none px-5 py-3 rounded-2xl font-bold text-base sm:text-lg border-2 shadow-sm flex items-center justify-center gap-2 bg-slate-100 border-slate-300 text-slate-600 hover:bg-slate-200";
+      } else {
+        learnSection.classList.add('hidden');
+        quizSection.classList.remove('hidden');
+        tabQuiz.className = "kid-btn flex-1 sm:flex-none px-5 py-3 rounded-2xl font-bold text-base sm:text-lg border-2 shadow-sm flex items-center justify-center gap-2 bg-indigo-500 border-indigo-700 text-white";
+        tabLearn.className = "kid-btn flex-1 sm:flex-none px-5 py-3 rounded-2xl font-bold text-base sm:text-lg border-2 shadow-sm flex items-center justify-center gap-2 bg-slate-100 border-slate-300 text-slate-600 hover:bg-slate-200";
+        startQuiz();
+      }
+    }
+
+    /* ==========================================
+       נתונים למצב 1: לָמְדִים
+       ========================================== */
+    const learnExamples = [
+      {
+        total: 12,
+        groups: 3,
+        itemEmoji: '🍎',
+        groupEmoji: '🧺',
+        itemPlural: 'תַּפּוּחִים',
+        groupName: 'סַלְסִילוֹת',
+        groupSingle: 'סַלְסִילָה',
+        story: 'יֵשׁ לָנוּ 12 תַּפּוּחִים שֶׁנְּחַלֵּק שָׁוֶה בְּשָׁוֶה לְ-3 סַלְסִילוֹת. כַּמָּה תַּפּוּחִים יִהְיוּ בְּכָל סַלְסִילָה?',
+        resultText: 'בְּכָל סַלְסִילָה יֵשׁ 4 תַּפּוּחִים! 12 לְחַלֵּק לְ-3 שָׁוֶה 4.'
+      },
+      {
+        total: 15,
+        groups: 5,
+        itemEmoji: '🍪',
+        groupEmoji: '🍽️',
+        itemPlural: 'עוּגִיּוֹת',
+        groupName: 'צַלָּחוֹת',
+        groupSingle: 'צַלַּחַת',
+        story: 'יֵשׁ לָנוּ 15 עוּגִיּוֹת שֶׁנְּחַלֵּק שָׁוֶה בְּשָׁוֶה לְ-5 צַלָּחוֹת. כַּמָּה עוּגִיּוֹת יִהְיוּ בְּכָל צַלַּחַת?',
+        resultText: 'בְּכָל צַלַּחַת יֵשׁ 3 עוּגִיּוֹת! 15 לְחַלֵּק לְ-5 שָׁוֶה 3.'
+      },
+      {
+        total: 24,
+        groups: 4,
+        itemEmoji: '🍬',
+        groupEmoji: '🥣',
+        itemPlural: 'סֻכָּרִיּוֹת',
+        groupName: 'קְעָרוֹת',
+        groupSingle: 'קְעָרָה',
+        story: 'יֵשׁ לָנוּ 24 סֻכָּרִיּוֹת שֶׁנְּחַלֵּק שָׁוֶה בְּשָׁוֶה לְ-4 קְעָרוֹת. כַּמָּה סֻכָּרִיּוֹת יִהְיוּ בְּכָל קְעָרָה?',
+        resultText: 'בְּכָל קְעָרָה יֵשׁ 6 סֻכָּרִיּוֹת! 24 לְחַלֵּק לְ-4 שָׁוֶה 6.'
+      }
+    ];
+
+    let activeExampleIdx = 0;
+    let remainingItems = 0;
+    let currentRound = 0;
+    let isDealing = false;
+
+    function selectExample(idx) {
+      activeExampleIdx = idx;
+      for (let i = 0; i < learnExamples.length; i++) {
+        const btn = document.getElementById(`ex-btn-${i}`);
+        if (i === idx) {
+          btn.className = "kid-btn px-4 py-2 rounded-2xl text-sm sm:text-base font-bold border-2 bg-sky-500 border-sky-700 text-white shadow";
+        } else {
+          btn.className = "kid-btn px-4 py-2 rounded-2xl text-sm sm:text-base font-bold border-2 bg-slate-50 border-slate-300 text-slate-700 hover:bg-sky-50";
+        }
+      }
+      resetLearn();
+    }
+
+    function resetLearn() {
+      window.speechSynthesis.cancel();
+      const ex = learnExamples[activeExampleIdx];
+      remainingItems = ex.total;
+      currentRound = 0;
+      isDealing = false;
+
+      document.getElementById('learn-story-text').textContent = ex.story;
+      document.getElementById('remaining-count').textContent = remainingItems;
+      document.getElementById('round-count').textContent = currentRound;
+      document.getElementById('learn-result-box').classList.add('hidden');
+      document.getElementById('deal-btn').disabled = false;
+
+      // מילוי ערימת הפריטים
+      const pool = document.getElementById('source-pool');
+      pool.innerHTML = '';
+      for (let i = 0; i < ex.total; i++) {
+        const span = document.createElement('span');
+        span.className = 'text-2xl sm:text-3xl select-none transition-all duration-300';
+        span.id = `pool-item-${i}`;
+        span.textContent = ex.itemEmoji;
+        pool.appendChild(span);
+      }
+
+      // בניית הקבוצות (סלסילות / צלחות / קערות)
+      const groupsContainer = document.getElementById('learn-groups-container');
+      groupsContainer.innerHTML = '';
+      // עמודות רספונסיביות בהתאם למספר הקבוצות
+      if (ex.groups === 3) {
+        groupsContainer.className = "grid grid-cols-1 sm:grid-cols-3 gap-4";
+      } else if (ex.groups === 4) {
+        groupsContainer.className = "grid grid-cols-2 sm:grid-cols-4 gap-4";
+      } else {
+        groupsContainer.className = "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4";
+      }
+
+      for (let g = 0; g < ex.groups; g++) {
+        const box = document.createElement('div');
+        box.id = `group-box-${g}`;
+        box.className = "group-basket w-full bg-violet-50 border-3 border-2 border-violet-300 rounded-3xl p-3 flex flex-col items-center gap-2";
+        box.innerHTML = `
+          <div class="flex items-center gap-1.5 text-sm sm:text-base font-bold text-violet-900">
+            <span>${ex.groupEmoji}</span>
+            <span>${ex.groupSingle} ${g + 1}</span>
+            <span id="group-count-${g}" class="bg-violet-200 text-violet-900 px-2 py-0.5 rounded-full text-xs">0</span>
+          </div>
+          <div id="group-items-${g}" class="flex flex-wrap items-center justify-center gap-1.5 min-h-[48px] w-full"></div>
+        `;
+        groupsContainer.appendChild(box);
+      }
+    }
+
+    function dealOneRound() {
+      const ex = learnExamples[activeExampleIdx];
+      if (isDealing || remainingItems <= 0) return;
+
+      isDealing = true;
+      currentRound++;
+      document.getElementById('round-count').textContent = currentRound;
+      document.getElementById('deal-btn').disabled = true;
+
+      // הקראת הסבב
+      speakText(`סֶבֶב ${currentRound}! שָׂמִים פָּרִיט אֶחָד בְּכָל ${ex.groupSingle}.`);
+
+      let g = 0;
+      function stepDeal() {
+        if (g >= ex.groups || remainingItems <= 0) {
+          isDealing = false;
+          if (remainingItems > 0) {
+            document.getElementById('deal-btn').disabled = false;
+          } else {
+            finishLearnDemo();
+          }
+          return;
+        }
+
+        // הוצאת פריט מהערימה
+        const itemIdxToRemove = remainingItems - 1;
+        const poolItem = document.getElementById(`pool-item-${itemIdxToRemove}`);
+        if (poolItem) {
+          poolItem.style.opacity = '0';
+          poolItem.style.transform = 'scale(0)';
+          setTimeout(() => poolItem.remove(), 200);
+        }
+
+        remainingItems--;
+        document.getElementById('remaining-count').textContent = remainingItems;
+
+        // הדגשת הקבוצה הנוכחית והוספת הפריט אליה
+        const groupBox = document.getElementById(`group-box-${g}`);
+        const groupItems = document.getElementById(`group-items-${g}`);
+        const groupCount = document.getElementById(`group-count-${g}`);
+
+        groupBox.classList.add('highlight-group');
+        const newItem = document.createElement('span');
+        newItem.className = 'text-2xl sm:text-3xl animate-pop-in select-none';
+        newItem.textContent = ex.itemEmoji;
+        groupItems.appendChild(newItem);
+        groupCount.textContent = currentRound;
+
+        setTimeout(() => {
+          groupBox.classList.remove('highlight-group');
+          g++;
+          stepDeal();
+        }, 420);
+      }
+
+      stepDeal();
+    }
+
+    function finishLearnDemo() {
+      const ex = learnExamples[activeExampleIdx];
+      const answer = ex.total / ex.groups;
+
+      document.getElementById('learn-equation').textContent = `${ex.total} ÷ ${ex.groups} = ${answer}`;
+      document.getElementById('learn-summary-sentence').textContent = ex.resultText;
+      const resultBox = document.getElementById('learn-result-box');
+      resultBox.classList.remove('hidden');
+
+      triggerConfetti();
+      speakText(`כָּל הַכָּבוֹד! ${ex.resultText}`);
+    }
+
+    function speakCurrentLearnStory() {
+      speakText(learnExamples[activeExampleIdx].story);
+    }
+
+    function speakCurrentLearnResult() {
+      speakText(learnExamples[activeExampleIdx].resultText);
+    }
+
+    /* ==========================================
+       נתונים למצב 3: מִתְאַמְּנִים (חידון 6 שאלות)
+       סְקְווִישִׁים מִסּוּגִים שׁוֹנִים וִילָדוֹת + גְּרִירָה וְלְחִיצָה
+       ========================================== */
+    const girlsRoster = [
+      { name: 'נוֹעָה', emoji: '👧🏻', bg: 'bg-pink-50', border: 'border-pink-300', badge: 'bg-pink-200 text-pink-900' },
+      { name: 'מָאיָה', emoji: '👧🏽', bg: 'bg-purple-50', border: 'border-purple-300', badge: 'bg-purple-200 text-purple-900' },
+      { name: 'תָּמָר', emoji: '👧🏼', bg: 'bg-sky-50', border: 'border-sky-300', badge: 'bg-sky-200 text-sky-900' },
+      { name: 'יָעֵל', emoji: '👧🏾', bg: 'bg-amber-50', border: 'border-amber-300', badge: 'bg-amber-200 text-amber-900' }
+    ];
+
+    const squishyTypes = [
+      { emoji: '🧸', label: 'דֻּבּוֹן' },
+      { emoji: '🍩', label: 'דּוֹנָאט' },
+      { emoji: '🍓', label: 'תּוּת' },
+      { emoji: '🐱', label: 'חֲתַלְתּוּל' },
+      { emoji: '🐼', label: 'פַּנְדָּה' },
+      { emoji: '🦄', label: 'חַד-קֶרֶן' },
+      { emoji: '🧁', label: 'קָאפְּקֵייק' },
+      { emoji: '🍦', label: 'גְּלִידָה' },
+      { emoji: '🥑', label: 'אָבוֹקָדוֹ' }
+    ];
+
+    const quizQuestions = [
+      {
+        total: 12,
+        groups: 3,
+        answer: 4,
+        options: [3, 4, 5, 6],
+        squishySet: ['🧸', '🍩', '🍓', '🐱'],
+        questionText: 'מְחַלְּקִים 12 סְקְווִישִׁים לְ-3 יְלָדוֹת בְּאֹפֶן שָׁוֶה. כַּמָּה סְקְווִישִׁים תְּקַבֵּל כָּל יַלְדָּה?',
+        hintText: 'רֶמֶז: גִּרְרוּ סְקְווִישִׁים אֶל הַיְּלָדוֹת אוֹ סִפְרוּ כַּמָּה סְקְווִישִׁים יֵשׁ אֵצֶל הַיַּלְדָּה הַמֻּדְגֶּשֶׁת!',
+        successText: 'נָכוֹן מְאוֹד! 12 לְחַלֵּק לְ-3 שָׁוֶה 4. כָּל יַלְדָּה קִבְּלָה 4 סְקְווִישִׁים!'
+      },
+      {
+        total: 10,
+        groups: 2,
+        answer: 5,
+        options: [2, 4, 5, 6],
+        squishySet: ['🦄', '🧁', '🍦', '🍩'],
+        questionText: 'מְחַלְּקִים 10 סְקְווִישִׁים לְ-2 יְלָדוֹת שָׁווֹת. כַּמָּה סְקְווִישִׁים תְּקַבֵּל כָּל יַלְדָּה?',
+        hintText: 'רֶמֶז: סִפְרוּ אֶת הַסְּקְווִישִׁים אֵצֶל יַלְדָּה אַחַת בִּלְבַד.',
+        successText: 'מְעֻלֶּה! 10 לְחַלֵּק לְ-2 שָׁוֶה 5!'
+      },
+      {
+        total: 15,
+        groups: 3,
+        answer: 5,
+        options: [3, 4, 5, 6],
+        squishySet: ['🐼', '🥑', '🍓', '🧸', '🐱'],
+        questionText: 'מְחַלְּקִים 15 סְקְווִישִׁים לְ-3 יְלָדוֹת בְּאֹפֶן שָׁוֶה. כַּמָּה סְקְווִישִׁים תְּקַבֵּל כָּל יַלְדָּה?',
+        hintText: 'רֶמֶז: גִּרְרוּ אֶת כָּל הַסְּקְווִישִׁים שָׁוֶה בְּשָׁוֶה וְסִפְרוּ אֵצֶל יַלְדָּה אַחַת.',
+        successText: 'אַלּוּפִים! 15 לְחַלֵּק לְ-3 שָׁוֶה 5!'
+      },
+      {
+        total: 20,
+        groups: 4,
+        answer: 5,
+        options: [4, 5, 6, 7],
+        squishySet: ['🧁', '🍩', '🍦', '🍓', '🦄'],
+        questionText: 'יֵשׁ 20 סְקְווִישִׁים שֶׁמְּחַלְּקִים לְ-4 יְלָדוֹת. כַּמָּה סְקְווִישִׁים תְּקַבֵּל כָּל יַלְדָּה?',
+        hintText: 'רֶמֶז: הִסְתַּכְּלוּ עַל יַלְדָּה אַחַת וְסִפְרוּ אֶת הַסְּקְווִישִׁים שֶׁלָּהּ.',
+        successText: 'יֹפִי שֶׁל תְּשׁוּבָה! 20 לְחַלֵּק לְ-4 שָׁוֶה 5!'
+      },
+      {
+        total: 18,
+        groups: 3,
+        answer: 6,
+        options: [4, 5, 6, 7],
+        squishySet: ['🍓', '🧸', '🧁', '🐼', '🍩', '🦄'],
+        questionText: 'מְחַלְּקִים 18 סְקְווִישִׁים לְ-3 יְלָדוֹת בְּאֹפֶן שָׁוֶה. כַּמָּה סְקְווִישִׁים תְּקַבֵּל כָּל יַלְדָּה?',
+        hintText: 'רֶמֶז: גִּרְרוּ אֶת כָּל הַסְּקְווִישִׁים שָׁוֶה בְּשָׁוֶה וְסִפְרוּ אֵצֶל יַלְדָּה אַחַת.',
+        successText: 'נֶהֱדָר! 18 לְחַלֵּק לְ-3 שָׁוֶה 6!'
+      },
+      {
+        total: 24,
+        groups: 4,
+        answer: 6,
+        options: [4, 5, 6, 8],
+        squishySet: ['🧸', '🐱', '🐼', '🦄', '🥑', '🍩'],
+        questionText: 'מְחַלְּקִים 24 סְקְווִישִׁים לְ-4 יְלָדוֹת בְּאֹפֶן שָׁוֶה. כַּמָּה סְקְווִישִׁים תְּקַבֵּל כָּל יַלְדָּה?',
+        hintText: 'רֶמֶז: סִפְרוּ בְּסַבְלָנוּת כַּמָּה סְקְווִישִׁים נִמְצָאִים אֵצֶל הַיַּלְדָּה הָרִאשׁוֹנָה.',
+        successText: 'מַדְהִים! 24 לְחַלֵּק לְ-4 שָׁוֶה 6! סִיַּמְתָּ בְּהַצְלָחָה!'
+      }
+    ];
+
+    let quizIdx = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+    let lastFeedbackText = '';
+    // מצב גרירה/לחיצה עבור הסקווישים בשאלה הנוכחית
+    let quizSquishies = []; // { id, emoji, location: 'pool' | 0..groups-1 }
+    let selectedSquishyId = null;
+    let draggedSquishyId = null;
+
+    function initQuizSquishies(q) {
+      quizSquishies = [];
+      selectedSquishyId = null;
+      draggedSquishyId = null;
+      for (let i = 0; i < q.total; i++) {
+        quizSquishies.push({
+          id: i,
+          emoji: q.squishySet[i % q.squishySet.length],
+          location: 'pool'
+        });
+      }
+    }
+
+    function resetQuizDrag() {
+      const q = quizQuestions[quizIdx];
+      initQuizSquishies(q);
+      renderQuizVisual(q, false);
+    }
+
+    function startQuiz() {
+      quizIdx = 0;
+      quizScore = 0;
+      document.getElementById('quiz-active-view').classList.remove('hidden');
+      document.getElementById('quiz-summary-view').classList.add('hidden');
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      quizAnswered = false;
+      const q = quizQuestions[quizIdx];
+
+      // עדכון פס התקדמות וניקוד
+      document.getElementById('quiz-progress-text').textContent = `${quizIdx + 1} מִתּוֹךְ ${quizQuestions.length}`;
+      document.getElementById('quiz-progress-bar').style.width = `${((quizIdx + 1) / quizQuestions.length) * 100}%`;
+      document.getElementById('quiz-score-text').textContent = quizScore;
+
+      // הצגת השאלה
+      document.getElementById('quiz-question-text').textContent = q.questionText;
+      document.getElementById('quiz-equation-hint').textContent = `${q.total} ÷ ${q.groups} = ?`;
+
+      // הסתרת פידבק קודם
+      const feedbackBox = document.getElementById('quiz-feedback-box');
+      feedbackBox.classList.add('hidden');
+      document.getElementById('quiz-next-btn').classList.add('hidden');
+
+      // אתחול סקווישים להזזה בגרירה או לחיצה
+      initQuizSquishies(q);
+      renderQuizVisual(q, false);
+
+      // בניית כפתורי התשובות
+      const optionsGrid = document.getElementById('quiz-options-grid');
+      optionsGrid.innerHTML = '';
+      q.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = "kid-btn bg-white hover:bg-indigo-50 text-indigo-900 border-3 border-2 border-indigo-300 rounded-2xl py-4 sm:py-5 text-2xl sm:text-3xl font-extrabold shadow-sm";
+        btn.textContent = opt;
+        btn.onclick = () => handleQuizAnswer(opt, btn);
+        optionsGrid.appendChild(btn);
+      });
+    }
+
+    function createSquishyEl(sq, justDropped = false) {
+      const el = document.createElement('div');
+      el.className = `squishy-item w-11 h-11 sm:w-12 sm:h-12 text-2xl sm:text-3xl ${selectedSquishyId === sq.id ? 'squishy-selected' : ''} ${justDropped ? 'squishy-dropped' : ''}`;
+      el.textContent = sq.emoji;
+      el.draggable = true;
+      el.setAttribute('data-squishy-id', sq.id);
+      el.title = 'גְּרֹר אוֹ לְחַץ כְּדֵי לְהַעֲבִיר לְיַלְדָּה';
+
+      // תמיכה בגרירה (Drag & Drop)
+      el.addEventListener('dragstart', (e) => {
+        draggedSquishyId = sq.id;
+        selectedSquishyId = sq.id;
+        e.dataTransfer.setData('text/plain', String(sq.id));
+        e.dataTransfer.effectAllowed = 'move';
+      });
+      el.addEventListener('dragend', () => {
+        draggedSquishyId = null;
+      });
+
+      // תמיכה בלחיצה/מגע (Click-to-select fallback לטאבלטים וניידים)
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (selectedSquishyId === sq.id) {
+          selectedSquishyId = null;
+        } else {
+          selectedSquishyId = sq.id;
+        }
+        renderQuizVisual(quizQuestions[quizIdx], false);
+      });
+
+      return el;
+    }
+
+    function moveSquishyTo(squishyId, targetLocation) {
+      const sq = quizSquishies.find(item => item.id === squishyId);
+      if (!sq) return;
+      sq.location = targetLocation;
+      selectedSquishyId = null;
+      draggedSquishyId = null;
+      renderQuizVisual(quizQuestions[quizIdx], false, squishyId);
+    }
+
+    function renderQuizVisual(q, showGroupedHint, droppedId = null) {
+      const area = document.getElementById('quiz-visual-area');
+      const label = document.getElementById('quiz-visual-label');
+      const resetBtn = document.getElementById('quiz-reset-drag-btn');
+      area.innerHTML = '';
+
+      if (showGroupedHint) {
+        // מצב רמז ויזואלי: מחלק את הסקווישים אוטומטית בין הילדות ומדגיש ילדה אחת
+        resetBtn.classList.add('hidden');
+        label.textContent = `רֶמֶז וִיזוּאָלִי: סִפְרוּ כַּמָּה סְקְווִישִׁים יֵשׁ אֵצֶל ${girlsRoster[0].name}!`;
+        const hintGrid = document.createElement('div');
+        hintGrid.className = `grid gap-3 w-full ${q.groups === 2 ? 'grid-cols-2' : q.groups === 3 ? 'grid-cols-1 sm:grid-cols-3' : 'grid-cols-2 sm:grid-cols-4'}`;
+        for (let g = 0; g < q.groups; g++) {
+          const girl = girlsRoster[g];
+          const isFirst = g === 0;
+          const gb = document.createElement('div');
+          gb.className = `p-3 rounded-2xl border-2 flex flex-col items-center gap-2 ${isFirst ? 'bg-amber-50 border-amber-400 highlight-group' : 'bg-white border-slate-200 opacity-85'}`;
+          let itemsHtml = '';
+          for (let i = 0; i < q.answer; i++) {
+            const em = q.squishySet[(g * q.answer + i) % q.squishySet.length];
+            itemsHtml += `<span class="squishy-item w-10 h-10 text-2xl squishy-dropped">${em}</span>`;
+          }
+          gb.innerHTML = `
+            <div class="flex items-center gap-1.5">
+              <span class="text-3xl">${girl.emoji}</span>
+              <span class="text-base font-extrabold ${isFirst ? 'text-amber-900' : 'text-slate-600'}">${girl.name}</span>
+              <span class="px-2 py-0.5 rounded-full text-xs font-bold ${isFirst ? 'bg-amber-300 text-amber-950' : 'bg-slate-200 text-slate-700'}">${q.answer}</span>
+            </div>
+            <div class="flex flex-wrap justify-center gap-1.5">${itemsHtml}</div>
+          `;
+          hintGrid.appendChild(gb);
+        }
+        area.appendChild(hintGrid);
+        return;
+      }
+
+      // מצב אינטראקטיבי מלא: גרירה ולחיצה
+      resetBtn.classList.remove('hidden');
+      const poolItems = quizSquishies.filter(sq => sq.location === 'pool');
+      label.textContent = selectedSquishyId !== null
+        ? 'עַכְשָׁו לַחֲצוּ עַל יַלְדָּה כְּדֵי לָתֵת לָהּ אֶת הַסְּקְווִישִׁי! 👇'
+        : `גִּרְרוּ (אוֹ לַחֲצוּ) אֶת הַסְּקְווִישִׁים לְכָל יַלְדָּה שָׁוֶה בְּשָׁוֶה (נִשְׁאֲרוּ ${poolItems.length} בָּעֲרֵמָה):`;
+
+      // אזור הערימה המרכזית של הסקווישים
+      const poolZone = document.createElement('div');
+      poolZone.className = "girl-drop-zone min-h-[76px] w-full bg-white border-2 border-dashed border-pink-300 rounded-2xl p-3 flex flex-wrap items-center justify-center gap-2";
+      poolZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        poolZone.classList.add('girl-drop-over');
+      });
+      poolZone.addEventListener('dragleave', () => poolZone.classList.remove('girl-drop-over'));
+      poolZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        poolZone.classList.remove('girl-drop-over');
+        const id = Number(e.dataTransfer.getData('text/plain') || draggedSquishyId);
+        if (!Number.isNaN(id)) moveSquishyTo(id, 'pool');
+      });
+      poolZone.addEventListener('click', () => {
+        if (selectedSquishyId !== null) moveSquishyTo(selectedSquishyId, 'pool');
+      });
+
+      if (poolItems.length === 0) {
+        const doneMsg = document.createElement('span');
+        doneMsg.className = "text-sm sm:text-base font-bold text-emerald-700";
+        doneMsg.textContent = "כָּל הַסְּקְווִישִׁים חֻלְּקוּ! עַכְשָׁו סִפְרוּ כַּמָּה יֵשׁ לְכָל יַלְדָּה וּבַחֲרוּ תְּשׁוּבָה 👇";
+        poolZone.appendChild(doneMsg);
+      } else {
+        poolItems.forEach(sq => poolZone.appendChild(createSquishyEl(sq, sq.id === droppedId)));
+      }
+      area.appendChild(poolZone);
+
+      // אזור הילדות שממתינות לקבל סקווישים
+      const girlsGrid = document.createElement('div');
+      girlsGrid.className = `grid gap-3 w-full ${q.groups === 2 ? 'grid-cols-2' : q.groups === 3 ? 'grid-cols-1 sm:grid-cols-3' : 'grid-cols-2 sm:grid-cols-4'}`;
+
+      for (let g = 0; g < q.groups; g++) {
+        const girl = girlsRoster[g];
+        const girlItems = quizSquishies.filter(sq => sq.location === g);
+
+        const card = document.createElement('div');
+        card.className = `girl-drop-zone girl-clickable min-h-[125px] ${girl.bg} border-2 ${girl.border} rounded-3xl p-3 flex flex-col items-center gap-2 shadow-sm`;
+
+        // אירועי גרירה ושחרור (Drop) על כרטיס הילדה
+        card.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          card.classList.add('girl-drop-over');
+        });
+        card.addEventListener('dragleave', () => card.classList.remove('girl-drop-over'));
+        card.addEventListener('drop', (e) => {
+          e.preventDefault();
+          card.classList.remove('girl-drop-over');
+          const id = Number(e.dataTransfer.getData('text/plain') || draggedSquishyId);
+          if (!Number.isNaN(id)) moveSquishyTo(id, g);
+        });
+
+        // תמיכה בלחיצה על ילדה כדי להעביר אליה את הסקווישי הנבחר
+        card.addEventListener('click', () => {
+          if (selectedSquishyId !== null) {
+            moveSquishyTo(selectedSquishyId, g);
+          }
+        });
+
+        // כותרת הילדה + אווטאר + תגית ספירה חיה
+        const header = document.createElement('div');
+        header.className = "flex items-center justify-center gap-1.5 w-full";
+        header.innerHTML = `
+          <span class="text-3xl sm:text-4xl">${girl.emoji}</span>
+          <span class="text-base sm:text-lg font-extrabold text-slate-800">${girl.name}</span>
+          <span class="${girl.badge} px-2.5 py-0.5 rounded-full text-sm font-black shadow-inner">${girlItems.length}</span>
+        `;
+        card.appendChild(header);
+
+        // אזור הסקווישים שהילדה קיבלה
+        const itemsBox = document.createElement('div');
+        itemsBox.className = "flex flex-wrap items-center justify-center gap-1.5 min-h-[52px] w-full";
+        if (girlItems.length === 0) {
+          const placeholder = document.createElement('span');
+          placeholder.className = "text-xs font-bold text-slate-400";
+          placeholder.textContent = "שִׂימוּ כָּאן סְקְווִישִׁים";
+          itemsBox.appendChild(placeholder);
+        } else {
+          girlItems.forEach(sq => itemsBox.appendChild(createSquishyEl(sq, sq.id === droppedId)));
+        }
+        card.appendChild(itemsBox);
+        girlsGrid.appendChild(card);
+      }
+
+      area.appendChild(girlsGrid);
+    }
+
+    function handleQuizAnswer(selectedOpt, btnEl) {
+      if (quizAnswered) return;
+      const q = quizQuestions[quizIdx];
+      const feedbackBox = document.getElementById('quiz-feedback-box');
+      const feedbackIcon = document.getElementById('quiz-feedback-icon');
+      const feedbackText = document.getElementById('quiz-feedback-text');
+      const nextBtn = document.getElementById('quiz-next-btn');
+
+      feedbackBox.classList.remove('hidden');
+
+      if (selectedOpt === q.answer) {
+        quizAnswered = true;
+        quizScore++;
+        document.getElementById('quiz-score-text').textContent = quizScore;
+
+        btnEl.className = "kid-btn bg-emerald-500 text-white border-2 border-emerald-700 rounded-2xl py-4 sm:py-5 text-2xl sm:text-3xl font-extrabold shadow-md";
+        feedbackBox.className = "rounded-2xl p-4 sm:p-5 border-2 flex flex-col sm:flex-row items-center justify-between gap-3 bg-emerald-50 border-emerald-400 text-emerald-900";
+        feedbackIcon.textContent = '🎉';
+        feedbackText.textContent = q.successText;
+        lastFeedbackText = q.successText;
+
+        nextBtn.classList.remove('hidden');
+        document.getElementById('quiz-equation-hint').textContent = `${q.total} ÷ ${q.groups} = ${q.answer}`;
+
+        // נעילת שאר הכפתורים
+        const allBtns = document.getElementById('quiz-options-grid').querySelectorAll('button');
+        allBtns.forEach(b => b.disabled = true);
+
+        triggerConfetti();
+        speakText(q.successText);
+      } else {
+        // טעות -> הצגת רמז ויזואלי בלי לסגור את השאלה כדי שינסה שוב
+        btnEl.className = "kid-btn bg-rose-100 text-rose-700 border-2 border-rose-300 rounded-2xl py-4 sm:py-5 text-2xl sm:text-3xl font-extrabold";
+        btnEl.disabled = true;
+
+        feedbackBox.className = "rounded-2xl p-4 sm:p-5 border-2 flex flex-col sm:flex-row items-center justify-between gap-3 bg-amber-50 border-amber-400 text-amber-950";
+        feedbackIcon.textContent = '💡';
+        feedbackText.textContent = q.hintText;
+        lastFeedbackText = q.hintText;
+
+        renderQuizVisual(q, true);
+        speakText(q.hintText);
+      }
+    }
+
+    function nextQuizQuestion() {
+      window.speechSynthesis.cancel();
+      if (quizIdx < quizQuestions.length - 1) {
+        quizIdx++;
+        renderQuizQuestion();
+      } else {
+        showQuizSummary();
+      }
+    }
+
+    function showQuizSummary() {
+      document.getElementById('quiz-active-view').classList.add('hidden');
+      const summary = document.getElementById('quiz-summary-view');
+      summary.classList.remove('hidden');
+
+      document.getElementById('quiz-summary-score').textContent = `עָנִיתָ נָכוֹן עַל ${quizScore} מִתּוֹךְ ${quizQuestions.length} שְׁאֵלוֹת!`;
+      let msg = '';
+      if (quizScore === quizQuestions.length) {
+        msg = 'מַדְהִים! הִבְרַקְתָּ בְּכָל הַשְּׁאֵלוֹת. אַתָּה אַלּוּף הַחִלּוּק!';
+      } else if (quizScore >= 3) {
+        msg = 'עֲבוֹדָה נִפְלָאָה! עוֹד קְצָת תִּרְגּוּל וְתַצְלִיחַ בְּכָל הַשְּׁאֵלוֹת בְּקַלּוּת!';
+      } else {
+        msg = 'הַתְחָלָה טוֹבָה! כְּדַאי לַחְזֹר לְמַצַּב לָמְדִים וְאָז לְנַסּוֹת שׁוּב.';
+      }
+      document.getElementById('quiz-summary-msg').textContent = msg;
+      triggerConfetti();
+      speakQuizSummary();
+    }
+
+    function speakCurrentQuizQuestion() {
+      speakText(quizQuestions[quizIdx].questionText);
+    }
+
+    function speakLastFeedback() {
+      if (lastFeedbackText) speakText(lastFeedbackText);
+    }
+
+    function speakQuizSummary() {
+      const scoreText = document.getElementById('quiz-summary-score').textContent;
+      const msgText = document.getElementById('quiz-summary-msg').textContent;
+      speakText(`סִיַּמְתָּ אֶת הַחִידוֹן! ${scoreText} ${msgText}`);
+    }
+
+    /* ==========================================
+       אפקט קונפטי עדין
+       ========================================== */
+    function triggerConfetti() {
+      if (typeof confetti === 'function') {
+        confetti({
+          particleCount: 70,
+          spread: 65,
+          origin: { y: 0.65 },
+          colors: ['#fbbf24', '#34d399', '#60a5fa', '#f472b6', '#a78bfa']
+        });
+      }
+    }
+
+    /* ==========================================
+       אתחול בעליית הדף
+       ========================================== */
+    window.onload = function() {
+      selectExample(0);
+      switchMode('learn');
+    };
+  </script>
+</body>
+</html>

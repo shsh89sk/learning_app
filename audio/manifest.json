@@ -1,0 +1,414 @@
+{
+  "voice": "Leda",
+  "model": "gemini-3.8-flash-tts",
+  "clips": {
+    "learn-apples-story": {
+      "file": "audio/leda/learn-apples-story.wav",
+      "hash": "fef473026b009745",
+      "speechText": "יֵשׁ לָנוּ שְׁנֵים עָשָׂר תַּפּוּחִים שֶׁנְּחַלֵּק שָׁוֶה בְּשָׁוֶה לִשְׁלוֹשׁ סַלְסִילוֹת. כַּמָּה תַּפּוּחִים יִהְיוּ בְּכָל סַלְסִילָה?",
+      "voice": "Leda"
+    },
+    "learn-apples-result": {
+      "file": "audio/leda/learn-apples-result.wav",
+      "hash": "aa409f955a96966d",
+      "speechText": "בְּכָל סַלְסִילָה יֵשׁ אַרְבָּעָה תַּפּוּחִים! שְׁנֵים עָשָׂר לְחַלֵּק לִשְׁלוֹשׁ שָׁוֶה אַרְבַּע.",
+      "voice": "Leda"
+    },
+    "learn-apples-finish": {
+      "file": "audio/leda/learn-apples-finish.wav",
+      "hash": "286d6fd170255efd",
+      "speechText": "כָּל הַכָּבוֹד! בְּכָל סַלְסִילָה יֵשׁ אַרְבָּעָה תַּפּוּחִים! שְׁנֵים עָשָׂר לְחַלֵּק לִשְׁלוֹשׁ שָׁוֶה אַרְבַּע.",
+      "voice": "Leda"
+    },
+    "learn-cookies-story": {
+      "file": "audio/leda/learn-cookies-story.wav",
+      "hash": "249d85be28cf571c",
+      "speechText": "יֵשׁ לָנוּ חֲמֵשׁ עֶשְׂרֵה עוּגִיּוֹת שֶׁנְּחַלֵּק שָׁוֶה בְּשָׁוֶה לְחָמֵשׁ צַלָּחוֹת. כַּמָּה עוּגִיּוֹת יִהְיוּ בְּכָל צַלַּחַת?",
+      "voice": "Leda"
+    },
+    "learn-cookies-result": {
+      "file": "audio/leda/learn-cookies-result.wav",
+      "hash": "866210c56199143c",
+      "speechText": "בְּכָל צַלַּחַת יֵשׁ שָׁלוֹשׁ עוּגִיּוֹת! חֲמֵשׁ עֶשְׂרֵה לְחַלֵּק לְחָמֵשׁ שָׁוֶה שָׁלוֹשׁ.",
+      "voice": "Leda"
+    },
+    "learn-cookies-finish": {
+      "file": "audio/leda/learn-cookies-finish.wav",
+      "hash": "325165322583f83d",
+      "speechText": "כָּל הַכָּבוֹד! בְּכָל צַלַּחַת יֵשׁ שָׁלוֹשׁ עוּגִיּוֹת! חֲמֵשׁ עֶשְׂרֵה לְחַלֵּק לְחָמֵשׁ שָׁוֶה שָׁלוֹשׁ.",
+      "voice": "Leda"
+    },
+    "learn-candies-story": {
+      "file": "audio/leda/learn-candies-story.wav",
+      "hash": "bd1bcec6fe16dbbb",
+      "speechText": "יֵשׁ לָנוּ עֶשְׂרִים וְאַרְבַּע סֻכָּרִיּוֹת שֶׁנְּחַלֵּק שָׁוֶה בְּשָׁוֶה לְאַרְבַּע קְעָרוֹת. כַּמָּה סֻכָּרִיּוֹת יִהְיוּ בְּכָל קְעָרָה?",
+      "voice": "Leda"
+    },
+    "learn-candies-result": {
+      "file": "audio/leda/learn-candies-result.wav",
+      "hash": "1e7350e653b21cca",
+      "speechText": "בְּכָל קְעָרָה יֵשׁ שֵׁשׁ סֻכָּרִיּוֹת! עֶשְׂרִים וְאַרְבַּע לְחַלֵּק לְאַרְבַּע שָׁוֶה שֵׁשׁ.",
+      "voice": "Leda"
+    },
+    "learn-candies-finish": {
+      "file": "audio/leda/learn-candies-finish.wav",
+      "hash": "29dc6696142f13a2",
+      "speechText": "כָּל הַכָּבוֹד! בְּכָל קְעָרָה יֵשׁ שֵׁשׁ סֻכָּרִיּוֹת! עֶשְׂרִים וְאַרְבַּע לְחַלֵּק לְאַרְבַּע שָׁוֶה שֵׁשׁ.",
+      "voice": "Leda"
+    },
+    "round-1-basket": {
+      "file": "audio/leda/round-1-basket.wav",
+      "hash": "b88a396be385b7ff",
+      "speechText": "סֶבֶב אֶחָד! שָׂמִים פָּרִיט אֶחָד בְּכָל סַלְסִילָה.",
+      "voice": "Leda"
+    },
+    "round-2-basket": {
+      "file": "audio/leda/round-2-basket.wav",
+      "hash": "064827c434f63d8f",
+      "speechText": "סֶבֶב שְׁנַיִם!",
+      "voice": "Leda"
+    },
+    "round-3-basket": {
+      "file": "audio/leda/round-3-basket.wav",
+      "hash": "33bc79d9d111a28f",
+      "speechText": "סֶבֶב שְׁלוֹשָׁה!",
+      "voice": "Leda"
+    },
+    "round-4-basket": {
+      "file": "audio/leda/round-4-basket.wav",
+      "hash": "bcb0e229fd36a2ea",
+      "speechText": "סֶבֶב אַרְבָּעָה!",
+      "voice": "Leda"
+    },
+    "round-1-plate": {
+      "file": "audio/leda/round-1-plate.wav",
+      "hash": "d21d3891028e04da",
+      "speechText": "סֶבֶב אֶחָד! שָׂמִים פָּרִיט אֶחָד בְּכָל צַלַּחַת.",
+      "voice": "Leda"
+    },
+    "round-2-plate": {
+      "file": "audio/leda/round-2-plate.wav",
+      "hash": "064827c434f63d8f",
+      "speechText": "סֶבֶב שְׁנַיִם!",
+      "voice": "Leda"
+    },
+    "round-3-plate": {
+      "file": "audio/leda/round-3-plate.wav",
+      "hash": "33bc79d9d111a28f",
+      "speechText": "סֶבֶב שְׁלוֹשָׁה!",
+      "voice": "Leda"
+    },
+    "round-1-bowl": {
+      "file": "audio/leda/round-1-bowl.wav",
+      "hash": "ee03d782680f8620",
+      "speechText": "סֶבֶב אֶחָד! שָׂמִים פָּרִיט אֶחָד בְּכָל קְעָרָה.",
+      "voice": "Leda"
+    },
+    "round-2-bowl": {
+      "file": "audio/leda/round-2-bowl.wav",
+      "hash": "064827c434f63d8f",
+      "speechText": "סֶבֶב שְׁנַיִם!",
+      "voice": "Leda"
+    },
+    "round-3-bowl": {
+      "file": "audio/leda/round-3-bowl.wav",
+      "hash": "33bc79d9d111a28f",
+      "speechText": "סֶבֶב שְׁלוֹשָׁה!",
+      "voice": "Leda"
+    },
+    "round-4-bowl": {
+      "file": "audio/leda/round-4-bowl.wav",
+      "hash": "bcb0e229fd36a2ea",
+      "speechText": "סֶבֶב אַרְבָּעָה!",
+      "voice": "Leda"
+    },
+    "round-5-bowl": {
+      "file": "audio/leda/round-5-bowl.wav",
+      "hash": "686610ac76a05bd6",
+      "speechText": "סֶבֶב חֲמִשָּׁה!",
+      "voice": "Leda"
+    },
+    "round-6-bowl": {
+      "file": "audio/leda/round-6-bowl.wav",
+      "hash": "2be8fbe0f84cc92c",
+      "speechText": "סֶבֶב שִׁשָּׁה!",
+      "voice": "Leda"
+    },
+    "quiz-1-question": {
+      "file": "audio/leda/quiz-1-question.wav",
+      "hash": "cae800ed347874cb",
+      "speechText": "מְחַלְּקִים שְׁנֵים עָשָׂר סְקְווִישִׁים לִשְׁלוֹשׁ יְלָדוֹת בְּאֹפֶן שָׁוֶה. כַּמָּה סְקְווִישִׁים תְּקַבֵּל כָּל יַלְדָּה?",
+      "voice": "Leda"
+    },
+    "quiz-1-hint": {
+      "file": "audio/leda/quiz-1-hint.wav",
+      "hash": "8872e9391db85c68",
+      "speechText": "רֶמֶז: גִּרְרוּ סְקְווִישִׁים אֶל הַיְּלָדוֹת אוֹ סִפְרוּ כַּמָּה סְקְווִישִׁים יֵשׁ אֵצֶל הַיַּלְדָּה הַמֻּדְגֶּשֶׁת.",
+      "voice": "Leda"
+    },
+    "quiz-1-success": {
+      "file": "audio/leda/quiz-1-success.wav",
+      "hash": "21a50613509cbd01",
+      "speechText": "נָכוֹן מְאוֹד! שְׁנֵים עָשָׂר לְחַלֵּק לִשְׁלוֹשׁ שָׁוֶה אַרְבַּע. כָּל יַלְדָּה קִבְּלָה אַרְבָּעָה סְקְווִישִׁים.",
+      "voice": "Leda"
+    },
+    "quiz-2-question": {
+      "file": "audio/leda/quiz-2-question.wav",
+      "hash": "82625813aa79b221",
+      "speechText": "מְחַלְּקִים עֲשָׂרָה סְקְווִישִׁים לִשְׁתֵּי יְלָדוֹת שָׁווֹת. כַּמָּה סְקְווִישִׁים תְּקַבֵּל כָּל יַלְדָּה?",
+      "voice": "Leda"
+    },
+    "quiz-2-hint": {
+      "file": "audio/leda/quiz-2-hint.wav",
+      "hash": "47d294f599abae8e",
+      "speechText": "רֶמֶז: סִפְרוּ אֶת הַסְּקְווִישִׁים אֵצֶל יַלְדָּה אַחַת בִּלְבַד.",
+      "voice": "Leda"
+    },
+    "quiz-2-success": {
+      "file": "audio/leda/quiz-2-success.wav",
+      "hash": "9ea5684ff59a54d9",
+      "speechText": "מְעֻלֶּה! עֲשָׂרָה לְחַלֵּק לִשְׁתַּיִם שָׁוֶה חָמֵשׁ.",
+      "voice": "Leda"
+    },
+    "quiz-3-question": {
+      "file": "audio/leda/quiz-3-question.wav",
+      "hash": "4bbe9910e5315c8f",
+      "speechText": "מְחַלְּקִים חֲמִשָּׁה עָשָׂר סְקְווִישִׁים לִשְׁלוֹשׁ יְלָדוֹת בְּאֹפֶן שָׁוֶה. כַּמָּה סְקְווִישִׁים תְּקַבֵּל כָּל יַלְדָּה?",
+      "voice": "Leda"
+    },
+    "quiz-3-hint": {
+      "file": "audio/leda/quiz-3-hint.wav",
+      "hash": "cf4246973d5640cf",
+      "speechText": "רֶמֶז: גִּרְרוּ אֶת כָּל הַסְּקְווִישִׁים שָׁוֶה בְּשָׁוֶה וְסִפְרוּ אֵצֶל יַלְדָּה אַחַת.",
+      "voice": "Leda"
+    },
+    "quiz-3-success": {
+      "file": "audio/leda/quiz-3-success.wav",
+      "hash": "5b800b912693dd06",
+      "speechText": "אַלּוּפִים! חֲמִשָּׁה עָשָׂר לְחַלֵּק לִשְׁלוֹשׁ שָׁוֶה חָמֵשׁ.",
+      "voice": "Leda"
+    },
+    "quiz-4-question": {
+      "file": "audio/leda/quiz-4-question.wav",
+      "hash": "82d75bb27f9e4937",
+      "speechText": "יֵשׁ עֶשְׂרִים סְקְווִישִׁים שֶׁמְּחַלְּקִים לְאַרְבַּע יְלָדוֹת. כַּמָּה סְקְווִישִׁים תְּקַבֵּל כָּל יַלְדָּה?",
+      "voice": "Leda"
+    },
+    "quiz-4-hint": {
+      "file": "audio/leda/quiz-4-hint.wav",
+      "hash": "64ba72be381e5738",
+      "speechText": "רֶמֶז: הִסְתַּכְּלוּ עַל יַלְדָּה אַחַת וְסִפְרוּ אֶת הַסְּקְווִישִׁים שֶׁלָּהּ.",
+      "voice": "Leda"
+    },
+    "quiz-4-success": {
+      "file": "audio/leda/quiz-4-success.wav",
+      "hash": "7ca7af35c4d75e9f",
+      "speechText": "יֹפִי שֶׁל תְּשׁוּבָה! עֶשְׂרִים לְחַלֵּק לְאַרְבַּע שָׁוֶה חָמֵשׁ.",
+      "voice": "Leda"
+    },
+    "quiz-5-question": {
+      "file": "audio/leda/quiz-5-question.wav",
+      "hash": "0986e1d0f77fbd65",
+      "speechText": "מְחַלְּקִים שְׁמוֹנָה עָשָׂר סְקְווִישִׁים לִשְׁלוֹשׁ יְלָדוֹת בְּאֹפֶן שָׁוֶה. כַּמָּה סְקְווִישִׁים תְּקַבֵּל כָּל יַלְדָּה?",
+      "voice": "Leda"
+    },
+    "quiz-5-hint": {
+      "file": "audio/leda/quiz-5-hint.wav",
+      "hash": "cf4246973d5640cf",
+      "speechText": "רֶמֶז: גִּרְרוּ אֶת כָּל הַסְּקְווִישִׁים שָׁוֶה בְּשָׁוֶה וְסִפְרוּ אֵצֶל יַלְדָּה אַחַת.",
+      "voice": "Leda"
+    },
+    "quiz-5-success": {
+      "file": "audio/leda/quiz-5-success.wav",
+      "hash": "94932b1dfde36e2b",
+      "speechText": "נֶהֱדָר! שְׁמוֹנָה עָשָׂר לְחַלֵּק לִשְׁלוֹשׁ שָׁוֶה שֵׁשׁ.",
+      "voice": "Leda"
+    },
+    "quiz-6-question": {
+      "file": "audio/leda/quiz-6-question.wav",
+      "hash": "d58ffd4f0df401cf",
+      "speechText": "מְחַלְּקִים עֶשְׂרִים וְאַרְבָּעָה סְקְווִישִׁים לְאַרְבַּע יְלָדוֹת בְּאֹפֶן שָׁוֶה. כַּמָּה סְקְווִישִׁים תְּקַבֵּל כָּל יַלְדָּה?",
+      "voice": "Leda"
+    },
+    "quiz-6-hint": {
+      "file": "audio/leda/quiz-6-hint.wav",
+      "hash": "f1e94e6e2c6bbb80",
+      "speechText": "רֶמֶז: סִפְרוּ בְּסַבְלָנוּת כַּמָּה סְקְווִישִׁים נִמְצָאִים אֵצֶל הַיַּלְדָּה הָרִאשׁוֹנָה.",
+      "voice": "Leda"
+    },
+    "quiz-6-success-f": {
+      "file": "audio/leda/quiz-6-success-f.wav",
+      "hash": "6ed1196f1822b5b1",
+      "speechText": "מַדְהִים! עֶשְׂרִים וְאַרְבָּעָה לְחַלֵּק לְאַרְבַּע שָׁוֶה שֵׁשׁ. סִיַּמְתְּ בְּהַצְלָחָה.",
+      "voice": "Leda"
+    },
+    "quiz-6-success-m": {
+      "file": "audio/leda/quiz-6-success-m.wav",
+      "hash": "291ca18ed8b74489",
+      "speechText": "מַדְהִים! עֶשְׂרִים וְאַרְבָּעָה לְחַלֵּק לְאַרְבַּע שָׁוֶה שֵׁשׁ. סִיַּמְתָּ בְּהַצְלָחָה.",
+      "voice": "Leda"
+    },
+    "welcome-stav": {
+      "file": "audio/leda/welcome-stav.wav",
+      "hash": "d46d36f383363d16",
+      "speechText": "שָׁלוֹם סְתָיו! בּוֹאִי נִלְמַד חִלּוּק.",
+      "voice": "Leda"
+    },
+    "welcome-tomer": {
+      "file": "audio/leda/welcome-tomer.wav",
+      "hash": "d1b851207aedc2e2",
+      "speechText": "שָׁלוֹם תֹּמֶר! בּוֹא נִלְמַד חִלּוּק.",
+      "voice": "Leda"
+    },
+    "hint-visual": {
+      "file": "audio/leda/hint-visual.wav",
+      "hash": "070f9beee7d62b0a",
+      "speechText": "רֶמֶז וִיזוּאָלִי: סִפְרוּ כַּמָּה סְקְווִישִׁים יֵשׁ אֵצֶל נוֹעָה.",
+      "voice": "Leda"
+    },
+    "summary-intro-f": {
+      "file": "audio/leda/summary-intro-f.wav",
+      "hash": "69da09deaf262bad",
+      "speechText": "סִיַּמְתְּ אֶת הַחִידוֹן!",
+      "voice": "Leda"
+    },
+    "summary-score-f-0": {
+      "file": "audio/leda/summary-score-f-0.wav",
+      "hash": "19cfecb205e81ae2",
+      "speechText": "עָנִית נָכוֹן עַל אֶפֶס מִתּוֹךְ שֵׁשׁ שְׁאֵלוֹת.",
+      "voice": "Leda"
+    },
+    "summary-score-f-1": {
+      "file": "audio/leda/summary-score-f-1.wav",
+      "hash": "b09d8877d2fc4d25",
+      "speechText": "עָנִית נָכוֹן עַל שְׁאֵלָה אַחַת מִתּוֹךְ שֵׁשׁ שְׁאֵלוֹת.",
+      "voice": "Leda"
+    },
+    "summary-score-f-2": {
+      "file": "audio/leda/summary-score-f-2.wav",
+      "hash": "0c0fea699affa959",
+      "speechText": "עָנִית נָכוֹן עַל שְׁתֵּי שְׁאֵלוֹת מִתּוֹךְ שֵׁשׁ.",
+      "voice": "Leda"
+    },
+    "summary-score-f-3": {
+      "file": "audio/leda/summary-score-f-3.wav",
+      "hash": "fb71ee8f4510d372",
+      "speechText": "עָנִית נָכוֹן עַל שָׁלוֹשׁ שְׁאֵלוֹת מִתּוֹךְ שֵׁשׁ.",
+      "voice": "Leda"
+    },
+    "summary-score-f-4": {
+      "file": "audio/leda/summary-score-f-4.wav",
+      "hash": "618c7b23eda6c330",
+      "speechText": "עָנִית נָכוֹן עַל אַרְבַּע שְׁאֵלוֹת מִתּוֹךְ שֵׁשׁ.",
+      "voice": "Leda"
+    },
+    "summary-score-f-5": {
+      "file": "audio/leda/summary-score-f-5.wav",
+      "hash": "b7c179ba0ec6a7c6",
+      "speechText": "עָנִית נָכוֹן עַל חָמֵשׁ שְׁאֵלוֹת מִתּוֹךְ שֵׁשׁ.",
+      "voice": "Leda"
+    },
+    "summary-score-f-6": {
+      "file": "audio/leda/summary-score-f-6.wav",
+      "hash": "b439bb9ef2414199",
+      "speechText": "עָנִית נָכוֹן עַל שֵׁשׁ שְׁאֵלוֹת מִתּוֹךְ שֵׁשׁ.",
+      "voice": "Leda"
+    },
+    "summary-perfect-f": {
+      "file": "audio/leda/summary-perfect-f.wav",
+      "hash": "e091a3303e13238e",
+      "speechText": "מַדְהִים! הִבְרַקְתְּ בְּכָל הַשְּׁאֵלוֹת. אַתְּ אַלּוּפַת הַחִלּוּק.",
+      "voice": "Leda"
+    },
+    "summary-good-f": {
+      "file": "audio/leda/summary-good-f.wav",
+      "hash": "9e177a8ca5d47872",
+      "speechText": "עֲבוֹדָה נִפְלָאָה! עוֹד קְצָת תִּרְגּוּל וְתַצְלִיחִי בְּכָל הַשְּׁאֵלוֹת בְּקַלּוּת.",
+      "voice": "Leda"
+    },
+    "summary-retry-f": {
+      "file": "audio/leda/summary-retry-f.wav",
+      "hash": "68d480212a2a9cbe",
+      "speechText": "הַתְחָלָה טוֹבָה! כְּדַאי לַחְזֹר לְמַצַּב לָמְדִים וְאָז לְנַסּוֹת שׁוּב.",
+      "voice": "Leda"
+    },
+    "summary-named-perfect-stav": {
+      "file": "audio/leda/summary-named-perfect-stav.wav",
+      "hash": "9e06d3ebf400cafc",
+      "speechText": "כָּל הַכָּבוֹד סְתָיו! סִיַּמְתְּ אֶת הַחִידוֹן.",
+      "voice": "Leda"
+    },
+    "summary-intro-m": {
+      "file": "audio/leda/summary-intro-m.wav",
+      "hash": "ce43e84e520dc5ad",
+      "speechText": "סִיַּמְתָּ אֶת הַחִידוֹן!",
+      "voice": "Leda"
+    },
+    "summary-score-m-0": {
+      "file": "audio/leda/summary-score-m-0.wav",
+      "hash": "5fe760c80157b7fb",
+      "speechText": "עָנִיתָ נָכוֹן עַל אֶפֶס מִתּוֹךְ שֵׁשׁ שְׁאֵלוֹת.",
+      "voice": "Leda"
+    },
+    "summary-score-m-1": {
+      "file": "audio/leda/summary-score-m-1.wav",
+      "hash": "13b63f672211951e",
+      "speechText": "עָנִיתָ נָכוֹן עַל שְׁאֵלָה אַחַת מִתּוֹךְ שֵׁשׁ שְׁאֵלוֹת.",
+      "voice": "Leda"
+    },
+    "summary-score-m-2": {
+      "file": "audio/leda/summary-score-m-2.wav",
+      "hash": "a1f8250ce2680bab",
+      "speechText": "עָנִיתָ נָכוֹן עַל שְׁתֵּי שְׁאֵלוֹת מִתּוֹךְ שֵׁשׁ.",
+      "voice": "Leda"
+    },
+    "summary-score-m-3": {
+      "file": "audio/leda/summary-score-m-3.wav",
+      "hash": "6a1d8340c1b39968",
+      "speechText": "עָנִיתָ נָכוֹן עַל שָׁלוֹשׁ שְׁאֵלוֹת מִתּוֹךְ שֵׁשׁ.",
+      "voice": "Leda"
+    },
+    "summary-score-m-4": {
+      "file": "audio/leda/summary-score-m-4.wav",
+      "hash": "716374a1a30eede7",
+      "speechText": "עָנִיתָ נָכוֹן עַל אַרְבַּע שְׁאֵלוֹת מִתּוֹךְ שֵׁשׁ.",
+      "voice": "Leda"
+    },
+    "summary-score-m-5": {
+      "file": "audio/leda/summary-score-m-5.wav",
+      "hash": "4e3e77533ca3e550",
+      "speechText": "עָנִיתָ נָכוֹן עַל חָמֵשׁ שְׁאֵלוֹת מִתּוֹךְ שֵׁשׁ.",
+      "voice": "Leda"
+    },
+    "summary-score-m-6": {
+      "file": "audio/leda/summary-score-m-6.wav",
+      "hash": "91db76cf2cfa4b1c",
+      "speechText": "עָנִיתָ נָכוֹן עַל שֵׁשׁ שְׁאֵלוֹת מִתּוֹךְ שֵׁשׁ.",
+      "voice": "Leda"
+    },
+    "summary-perfect-m": {
+      "file": "audio/leda/summary-perfect-m.wav",
+      "hash": "f15441b89f49d4de",
+      "speechText": "מַדְהִים! הִבְרַקְתָּ בְּכָל הַשְּׁאֵלוֹת. אַתָּה אַלּוּף הַחִלּוּק.",
+      "voice": "Leda"
+    },
+    "summary-good-m": {
+      "file": "audio/leda/summary-good-m.wav",
+      "hash": "f115edd1d3f6a0e4",
+      "speechText": "עֲבוֹדָה נִפְלָאָה! עוֹד קְצָת תִּרְגּוּל וְתַצְלִיחַ בְּכָל הַשְּׁאֵלוֹת בְּקַלּוּת.",
+      "voice": "Leda"
+    },
+    "summary-retry-m": {
+      "file": "audio/leda/summary-retry-m.wav",
+      "hash": "68d480212a2a9cbe",
+      "speechText": "הַתְחָלָה טוֹבָה! כְּדַאי לַחְזֹר לְמַצַּב לָמְדִים וְאָז לְנַסּוֹת שׁוּב.",
+      "voice": "Leda"
+    },
+    "summary-named-perfect-tomer": {
+      "file": "audio/leda/summary-named-perfect-tomer.wav",
+      "hash": "3d4355dda36b3f65",
+      "speechText": "כָּל הַכָּבוֹד תֹּמֶר! סִיַּמְתָּ אֶת הַחִידוֹן.",
+      "voice": "Leda"
+    }
+  }
+}
